@@ -78,25 +78,33 @@ export function AuthForm({ mode }: { mode: Mode }) {
             <span className="text-base font-semibold tracking-tight text-white">Uang Tracker</span>
           </div>
 
-          {/* Center Editorial Copy + Minimalist Highlights */}
-          <div className="relative my-auto max-w-lg py-10">
+          {/* Center Editorial Copy + Vector Illustration */}
+          <div className="relative my-auto max-w-lg py-6">
+            <div className="mb-6 flex justify-center rounded-[26px] bg-gradient-to-br from-white/95 to-[#EEF4FF]/95 p-5 shadow-2xl ring-1 ring-white/30">
+              <img
+                src="/login-illustration.svg"
+                alt="Ilustrasi Pengelolaan Keuangan"
+                className="animate-float h-52 w-auto object-contain xl:h-60"
+              />
+            </div>
+
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-sky-400">
               Personal Finance &amp; Savings
             </p>
-            <h2 className="mt-4 text-4xl font-bold leading-[1.15] tracking-tight text-white xl:text-[2.75rem]">
+            <h2 className="mt-2.5 text-3xl font-bold leading-[1.15] tracking-tight text-white xl:text-4xl">
               Kendalikan arus kas, wujudkan target tabunganmu.
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-slate-300">
+            <p className="mt-3 text-sm leading-relaxed text-slate-300">
               Satu tempat untuk mencatat transaksi harian, memantau kartu rekening bank &amp; e-wallet, serta menjaga pengeluaran tetap aman.
             </p>
 
-            <ul className="mt-8 space-y-3 text-sm text-slate-200">
+            <ul className="mt-5 space-y-2.5 text-xs text-slate-200 xl:text-sm">
               {[
                 "Multi-rekening BCA, Mandiri, BRI, BNI, SeaBank & E-Wallet",
                 "Jatah aman harian otomatis sesuai siklus gajian",
                 "Target menabung, auto-roundup kembalian, & tantangan 30 hari",
               ].map((text) => (
-                <li key={text} className="flex items-center gap-3">
+                <li key={text} className="flex items-center gap-2.5">
                   <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400 ring-1 ring-emerald-400/30">
                     <Check className="h-3 w-3" />
                   </span>
