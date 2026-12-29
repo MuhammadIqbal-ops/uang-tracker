@@ -13,6 +13,7 @@ export function getPool(): Pool {
       database: process.env.DB_NAME ?? "uang_tracker",
       waitForConnections: true,
       connectionLimit: 10,
+      connectTimeout: 8000,
       charset: "utf8mb4",
       dateStrings: true, // DATE dikembalikan sebagai string YYYY-MM-DD
     });
