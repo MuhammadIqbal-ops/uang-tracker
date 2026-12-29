@@ -78,15 +78,13 @@ export function AuthForm({ mode }: { mode: Mode }) {
             <span className="text-base font-semibold tracking-tight text-white">Uang Tracker</span>
           </div>
 
-          {/* Center Editorial Copy + Vector Illustration */}
-          <div className="relative my-auto max-w-lg py-6">
-            <div className="mb-6 flex justify-center rounded-[26px] bg-gradient-to-br from-white/95 to-[#EEF4FF]/95 p-5 shadow-2xl ring-1 ring-white/30">
-              <img
-                src="/login-illustration.svg"
-                alt="Ilustrasi Pengelolaan Keuangan"
-                className="animate-float h-52 w-auto object-contain xl:h-60"
-              />
-            </div>
+          {/* Center Editorial Copy + Modern Vector Illustration */}
+          <div className="relative my-auto max-w-lg py-4">
+            <img
+              src="/login-illustration.svg"
+              alt="Ilustrasi Pengelolaan Keuangan"
+              className="animate-float mx-auto mb-5 w-full max-w-[23rem] drop-shadow-2xl"
+            />
 
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-sky-400">
               Personal Finance &amp; Savings
@@ -126,14 +124,26 @@ export function AuthForm({ mode }: { mode: Mode }) {
         </div>
 
         {/* Kanan: Pure Clean Form */}
-        <div className="animate-slide-right flex flex-col justify-center bg-white px-6 py-10 sm:px-12 lg:px-16 xl:px-24">
+        <div className="animate-slide-right flex flex-col justify-center bg-white px-6 py-8 sm:px-12 lg:px-16 xl:px-24">
           <div className="mx-auto w-full max-w-[23rem]">
-            {/* Brand Mobile */}
-            <div className="mb-8 flex items-center gap-2.5 lg:hidden">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#007AFF] shadow-md shadow-[#007AFF]/20">
-                <Image src="/logo.svg" alt="Uang Tracker" width={22} height={22} unoptimized className="h-5 w-5" />
+            {/* Mobile Hero Showcase dengan Ilustrasi */}
+            <div className="relative mb-6 overflow-hidden rounded-3xl bg-gradient-to-br from-[#050B18] via-[#0B224D] to-[#004BB8] p-4 text-white shadow-lg lg:hidden">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/15 ring-1 ring-white/20">
+                    <Image src="/logo.svg" alt="Uang Tracker" width={18} height={18} unoptimized className="h-4 w-4" />
+                  </div>
+                  <span className="text-sm font-bold tracking-tight">Uang Tracker</span>
+                </div>
+                <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[10px] font-semibold text-sky-300 ring-1 ring-white/15">
+                  Smart Finance
+                </span>
               </div>
-              <span className="text-lg font-bold tracking-tight text-slate-900">Uang Tracker</span>
+              <img
+                src="/login-illustration.svg"
+                alt="Ilustrasi Pengelolaan Keuangan"
+                className="animate-float mx-auto mt-2 h-36 w-auto object-contain"
+              />
             </div>
 
             <div className="mb-7">
