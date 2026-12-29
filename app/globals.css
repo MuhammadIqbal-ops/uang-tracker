@@ -1,0 +1,236 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  background-color: #f2f2f7;
+  color: #1c1c1e;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Kartu putih ala iOS grouped card */
+.surface {
+  background-color: #ffffff;
+  border: 1px solid rgba(60, 60, 67, 0.08);
+  box-shadow: 0 2px 16px -4px rgba(0, 0, 0, 0.05);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, background-color 0.2s ease;
+}
+
+/* Frosted glass ala iOS */
+.apple-glass {
+  background-color: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+}
+
+/* Liquid Glass pill ala iOS 26 */
+.liquid-glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.62) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(28px) saturate(200%);
+  -webkit-backdrop-filter: blur(28px) saturate(200%);
+  box-shadow:
+    0 12px 32px -8px rgba(0, 0, 0, 0.14),
+    0 2px 6px -1px rgba(0, 0, 0, 0.06),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.95);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+
+/* Kartu biru utama ala Apple Wallet */
+.card-blue {
+  background: linear-gradient(140deg, #0a84ff 0%, #0066eb 52%, #003594 100%);
+  box-shadow: 0 18px 36px -14px rgba(0, 122, 255, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+}
+
+.card-blue:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 24px 42px -14px rgba(0, 122, 255, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+/* iOS Dark Appearance */
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark body {
+  background-color: #000000;
+  color: #f5f5f7;
+}
+
+html.dark input,
+html.dark select,
+html.dark textarea {
+  color-scheme: dark;
+}
+
+html.dark .surface {
+  background-color: #1c1c1e;
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 20px -6px rgba(0, 0, 0, 0.65);
+}
+
+html.dark .apple-glass {
+  background-color: rgba(28, 28, 30, 0.85);
+}
+
+html.dark .liquid-glass {
+  background: linear-gradient(180deg, rgba(44, 44, 46, 0.86) 0%, rgba(28, 28, 30, 0.78) 100%);
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 12px 32px -8px rgba(0, 0, 0, 0.6),
+    inset 0 1px 1px rgba(255, 255, 255, 0.14);
+}
+
+html.dark .text-\[\#1c1c1e\],
+html.dark .text-slate-900,
+html.dark .text-slate-700 {
+  color: #f5f5f7 !important;
+}
+
+html.dark .text-\[\#636366\],
+html.dark .text-slate-600 {
+  color: #aeaeb2 !important;
+}
+
+html.dark .text-\[\#8e8e93\],
+html.dark .text-slate-500,
+html.dark .text-slate-400 {
+  color: #98989d !important;
+}
+
+html.dark .text-\[\#3a3a3c\]\/75 {
+  color: rgba(235, 235, 245, 0.65) !important;
+}
+
+html.dark .text-\[\#007AFF\] {
+  color: #0a84ff !important;
+}
+
+html.dark .text-\[\#248A3D\] {
+  color: #30d158 !important;
+}
+
+html.dark .text-\[\#C93400\] {
+  color: #ff9f0a !important;
+}
+
+html.dark .bg-white,
+html.dark .bg-white\/95 {
+  background-color: #1c1c1e !important;
+}
+
+html.dark .bg-white\/90 {
+  background-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+html.dark .bg-\[\#f2f2f7\],
+html.dark .bg-slate-50,
+html.dark .bg-slate-100 {
+  background-color: #2c2c2e !important;
+}
+
+html.dark .bg-\[\#f2f2f7\]\/80,
+html.dark .bg-\[\#f2f2f7\]\/70,
+html.dark .bg-\[\#f2f2f7\]\/60,
+html.dark .bg-\[\#f2f2f7\]\/50,
+html.dark .bg-slate-50\/70 {
+  background-color: rgba(44, 44, 46, 0.78) !important;
+}
+
+html.dark .bg-\[\#1c1c1e\],
+html.dark .bg-slate-900 {
+  background-color: #0a84ff !important;
+  color: #ffffff !important;
+}
+
+html.dark .border-black\/\[0\.06\],
+html.dark .border-black\/\[0\.08\],
+html.dark .border-slate-200,
+html.dark .border-slate-200\/80,
+html.dark .divide-black\/\[0\.06\] > :not(:last-child) {
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+html.dark .hover\:bg-slate-50:hover,
+html.dark .hover\:bg-slate-50\/70:hover,
+html.dark .hover\:bg-slate-100:hover,
+html.dark .hover\:bg-\[\#f9f9fb\]:hover,
+html.dark .hover\:bg-\[\#e5e5ea\]:hover,
+html.dark .hover\:bg-\[\#e5e5ea\]\/50:hover,
+html.dark .hover\:bg-black\/\[0\.03\]:hover,
+html.dark .hover\:bg-black\/\[0\.04\]:hover {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sheetUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-sheet-up {
+  animation: sheetUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-pop-in {
+  animation: popIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-toast-in {
+  animation: toastIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
