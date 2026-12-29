@@ -103,7 +103,7 @@ const QUICK_FAVORITES = [
 const CURRENCIES: CurrencyCode[] = ["IDR", "USD", "SGD", "JPY"];
 
 type SheetState = { tx: Transaction | null; type: TxType; nonce: number } | null;
-type WalletSheetState = { provider?: string; nonce: number } | null;
+type WalletSheetState = { wallet?: Wallet | null; provider?: string; nonce: number } | null;
 
 export default function Home() {
   const router = useRouter();
@@ -419,24 +419,36 @@ export default function Home() {
     await load();
   }
 
-  function openWalletSheet(provider?: string) {
-    setWalletSheet((prev) => ({ provider, nonce: (prev?.nonce ?? 0) + 1 }));
+  function openWalletSheet(provider?: string, wallet?: Wallet | null) {
+    setWalletSheet((prev) => ({ wallet: wallet ?? null, provider, nonce: (prev?.nonce ?? 0) + 1 }));
   }
 
-  async function createWallet(payload: { name: string; provider: string; accountNumber: string; initialBalance: number }) {
-    const res = await fetch("/api/wallets", {
-      method: "POST",
+  async function saveWallet(payload: {
+    name: string;
+    provider: string;
+    accountNumber: string;
+    initialBalance: number;
+    balance?: number;
+  }) {
+    const editing = walletSheet?.wallet;
+    const url = editing ? `/api/wallets/${editing.id}` : "/api/wallets";
+    const res = await fetch(url, {
+      method: editing ? "PATCH" : "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
     });
     if (handleAuthError(res)) return;
     if (!res.ok) {
-      const msg = (await res.json().catch(() => ({}))).error ?? "Gagal menambah dompet";
-      notify("error", "Gagal menambah akun", msg);
+      const msg = (await res.json().catch(() => ({}))).error ?? "Gagal menyimpan dompet";
+      notify("error", editing ? "Gagal memperbarui akun" : "Gagal menambah akun", msg);
       return;
     }
     setWalletSheet(null);
-    notify("success", `${payload.name} ditambahkan`, formatIDR(payload.initialBalance));
+    notify(
+      "success",
+      editing ? `${payload.name} diperbarui` : `${payload.name} ditambahkan`,
+      formatIDR(payload.balance ?? payload.initialBalance),
+    );
     await load();
   }
 
@@ -1331,6 +1343,7 @@ export default function Home() {
             <WalletsView
               wallets={wallets}
               onAdd={(p) => openWalletSheet(p)}
+              onEdit={(w) => openWalletSheet(undefined, w)}
               onTransfer={() => setTransferOpen(true)}
               onDelete={deleteWallet}
             />
@@ -1403,8 +1416,9 @@ export default function Home() {
       {walletSheet && (
         <WalletSheet
           key={walletSheet.nonce}
+          initial={walletSheet.wallet}
           defaultProvider={walletSheet.provider}
-          onSubmit={createWallet}
+          onSubmit={saveWallet}
           onClose={() => setWalletSheet(null)}
         />
       )}

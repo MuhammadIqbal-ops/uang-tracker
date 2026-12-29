@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { ArrowRightLeft, Check, Copy, Eye, EyeOff, Plus, Trash2, Wifi, X } from "lucide-react";
+import { ArrowRightLeft, Check, Copy, Eye, EyeOff, Pencil, Plus, Trash2, Wifi, X } from "lucide-react";
 import { BankLogo } from "@/components/bank-logo";
 import { formatIDR, getWalletProvider, WALLET_PROVIDERS, type CardNetwork, type Wallet } from "@/lib/store";
 
@@ -188,11 +188,13 @@ export function WalletStrip({
 export function WalletsView({
   wallets,
   onAdd,
+  onEdit,
   onTransfer,
   onDelete,
 }: {
   wallets: Wallet[];
   onAdd: (presetProvider?: string) => void;
+  onEdit: (wallet: Wallet) => void;
   onTransfer: () => void;
   onDelete: (id: string) => void;
 }) {
@@ -285,8 +287,15 @@ export function WalletsView({
                       <span className="block truncate text-[10px] font-medium text-white/70">{meta.label}</span>
                     </div>
                   </div>
-                  <div className="flex shrink-0 items-center gap-2">
+                  <div className="flex shrink-0 items-center gap-1.5">
                     <CardNetworkMark network={meta.network} />
+                    <button
+                      onClick={() => onEdit(w)}
+                      aria-label={`Edit ${w.name}`}
+                      className="rounded-full bg-white/15 p-1.5 text-white/85 backdrop-blur-sm transition hover:bg-white/30 hover:text-white"
+                    >
+                      <Pencil className="h-3.5 w-3.5" />
+                    </button>
                     <button
                       onClick={() => onDelete(w.id)}
                       aria-label={`Hapus ${w.name}`}
@@ -347,22 +356,29 @@ export function WalletsView({
   );
 }
 
-/** Modal untuk menambah rekening bank atau e-wallet baru. */
+/** Modal untuk menambah atau mengedit kartu rekening bank / e-wallet & saldo. */
 export function WalletSheet({
+  initial,
   defaultProvider = "BCA",
   onSubmit,
   onClose,
 }: {
+  initial?: Wallet | null;
   defaultProvider?: string;
-  onSubmit: (payload: { name: string; provider: string; accountNumber: string; initialBalance: number }) => Promise<void>;
+  onSubmit: (payload: { name: string; provider: string; accountNumber: string; initialBalance: number; balance?: number }) => Promise<void>;
   onClose: () => void;
 }) {
-  const initialMeta = getWalletProvider(defaultProvider);
+  const isEdit = Boolean(initial);
+  const rawProvider = initial?.provider ?? defaultProvider;
+  const [, initialTierRaw] = rawProvider.split(":");
+  const initialMeta = getWalletProvider(rawProvider);
   const [provider, setProvider] = useState(initialMeta.id);
-  const [tierId, setTierId] = useState(initialMeta.tiers?.[0]?.id ?? "");
-  const [name, setName] = useState(initialMeta.label);
-  const [accountNumber, setAccountNumber] = useState("");
-  const [balanceDigits, setBalanceDigits] = useState("");
+  const [tierId, setTierId] = useState(initialTierRaw ?? initialMeta.tiers?.[0]?.id ?? "");
+  const [name, setName] = useState(initial?.name ?? initialMeta.label);
+  const [accountNumber, setAccountNumber] = useState(initial?.accountNumber ?? "");
+  const [balanceDigits, setBalanceDigits] = useState(
+    initial ? String(Math.max(0, Math.round(initial.balance))) : "",
+  );
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -383,11 +399,13 @@ export function WalletSheet({
     if (!name.trim()) return setError("Nama akun wajib diisi.");
     setError(null);
     setBusy(true);
+    const numBal = Number(balanceDigits) || 0;
     await onSubmit({
       name: name.trim(),
       provider: tierId ? `${provider}:${tierId}` : provider,
       accountNumber: accountNumber.trim(),
-      initialBalance: Number(balanceDigits) || 0,
+      initialBalance: numBal,
+      balance: isEdit ? numBal : undefined,
     });
     setBusy(false);
   }
@@ -402,7 +420,9 @@ export function WalletSheet({
         className="animate-sheet-up max-h-[92dvh] w-full max-w-md overflow-y-auto rounded-t-[2rem] border border-black/[0.06] bg-white p-5 text-[#1c1c1e] shadow-2xl sm:rounded-[2rem] sm:p-6"
       >
         <div className="mb-5 flex items-center justify-between">
-          <h2 className="text-lg font-bold tracking-tight text-[#1c1c1e]">Tambah Bank / E-Wallet</h2>
+          <h2 className="text-lg font-bold tracking-tight text-[#1c1c1e]">
+            {isEdit ? "Edit Kartu & Saldo" : "Tambah Bank / E-Wallet"}
+          </h2>
           <button
             onClick={onClose}
             aria-label="Tutup"
@@ -485,7 +505,9 @@ export function WalletSheet({
               />
             </div>
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-slate-500">Saldo Awal (Rp)</label>
+              <label className="mb-1.5 block text-xs font-medium text-slate-500">
+                {isEdit ? "Saldo Saat Ini (Rp)" : "Saldo Awal (Rp)"}
+              </label>
               <input
                 inputMode="numeric"
                 value={balanceDigits ? Number(balanceDigits).toLocaleString("id-ID") : ""}
@@ -503,7 +525,7 @@ export function WalletSheet({
             disabled={busy}
             className="w-full rounded-2xl bg-blue-600 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition hover:bg-blue-700 active:scale-[0.99] disabled:opacity-60"
           >
-            {busy ? "Menyimpan..." : "Simpan Akun"}
+            {busy ? "Menyimpan..." : isEdit ? "Simpan Perubahan" : "Simpan Akun"}
           </button>
         </form>
       </div>
