@@ -937,7 +937,7 @@ export default function Home() {
               key={item.id}
               onClick={() => setTab(item.id)}
               className={`flex-1 rounded-full px-4 py-1.5 text-xs font-semibold transition lg:flex-initial ${
-                tab === item.id ? "bg-slate-900 text-white shadow-sm" : "text-slate-500 hover:text-slate-900"
+                tab === item.id ? "bg-[#1c1c1e] text-white shadow-sm" : "text-[#8e8e93] hover:text-[#1c1c1e]"
               }`}
             >
               {item.label}
@@ -950,17 +950,17 @@ export default function Home() {
             <button
               onClick={() => setMonth((m) => shiftMonth(m, -1))}
               aria-label="Bulan sebelumnya"
-              className="shrink-0 rounded-full p-1.5 text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"
+              className="shrink-0 rounded-full p-1.5 text-[#8e8e93] transition hover:bg-[#f2f2f7] hover:text-[#1c1c1e]"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
-            <span className="min-w-0 flex-1 truncate px-1 text-center text-xs font-semibold text-slate-700 sm:min-w-[7.5rem] sm:flex-initial">
+            <span className="min-w-0 flex-1 truncate px-1 text-center text-xs font-semibold text-[#1c1c1e] sm:min-w-[7.5rem] sm:flex-initial">
               {formatMonth(month)}
             </span>
             <button
               onClick={() => setMonth((m) => shiftMonth(m, 1))}
               aria-label="Bulan berikutnya"
-              className="shrink-0 rounded-full p-1.5 text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"
+              className="shrink-0 rounded-full p-1.5 text-[#8e8e93] transition hover:bg-[#f2f2f7] hover:text-[#1c1c1e]"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
@@ -968,7 +968,7 @@ export default function Home() {
 
           <button
             onClick={() => openSheet(null, "expense")}
-            className="hidden items-center gap-1.5 rounded-full bg-blue-600 px-4 py-2 text-xs font-semibold text-white shadow-md shadow-blue-600/25 transition hover:bg-blue-700 active:scale-[0.98] md:inline-flex"
+            className="hidden items-center gap-1.5 rounded-full bg-[#007AFF] px-4 py-2 text-xs font-semibold text-white shadow-md shadow-[#007AFF]/25 transition hover:brightness-110 active:scale-[0.98] md:inline-flex"
           >
             <Plus className="h-4 w-4" />
             <span>Tambah</span>
