@@ -89,27 +89,58 @@ export function AuthForm({ mode }: { mode: Mode }) {
             </div>
           </div>
 
-          {/* Preview kartu Apple Wallet & Bank Indonesia (Desktop) */}
-          <div className="mt-7 hidden space-y-3 md:block">
-            <div className="card-blue relative overflow-hidden rounded-[26px] p-6 text-white">
-              <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/15 blur-2xl" />
-              <div className="flex items-center justify-between text-xs text-blue-100">
-                <span className="font-semibold">Total Saldo Terintegrasi</span>
-                <span className="rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-semibold backdrop-blur-sm">
-                  Real-time Sync
-                </span>
+          {/* Banner gambar 3D di Mobile */}
+          <div className="relative mt-5 overflow-hidden rounded-[24px] border border-black/[0.06] shadow-md md:hidden">
+            <img
+              src="/login-hero.jpg"
+              alt="Ilustrasi Uang Tracker"
+              className="h-40 w-full object-cover"
+            />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
+            <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white">
+              <span className="rounded-full bg-black/35 px-2.5 py-1 text-[10px] font-semibold backdrop-blur-md">
+                Multi-Bank &amp; E-Wallet
+              </span>
+              <div className="flex -space-x-1.5">
+                {["BCA", "Mandiri", "GoPay", "SeaBank"].map((p) => (
+                  <BankLogo key={p} provider={p} className="h-6 w-6 rounded-full ring-2 ring-white/80" />
+                ))}
               </div>
-              <p className="mt-3 text-3xl font-bold tracking-tight tabular-nums">Rp 12.890.000</p>
-              <div className="mt-4 flex items-center justify-between border-t border-white/15 pt-3.5 text-xs text-blue-100/90">
-                <span>Mendukung Bank &amp; E-Wallet Indonesia</span>
-                <div className="flex -space-x-1.5">
-                  {["BCA", "Mandiri", "GoPay", "SeaBank"].map((p) => (
-                    <BankLogo
-                      key={p}
-                      provider={p}
-                      className="h-6 w-6 rounded-full ring-2 ring-[#0055cc]"
-                    />
-                  ))}
+            </div>
+          </div>
+
+          {/* Preview 3D Visual + Kartu Bank (Desktop) */}
+          <div className="mt-6 hidden space-y-3 md:block">
+            <div className="surface relative overflow-hidden rounded-[28px] p-2.5">
+              <div className="relative overflow-hidden rounded-[22px]">
+                <img
+                  src="/login-hero.jpg"
+                  alt="Ilustrasi Aplikasi Keuangan Uang Tracker"
+                  className="h-56 w-full object-cover transition duration-500 hover:scale-[1.03]"
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b1f44]/75 via-transparent to-transparent" />
+
+                {/* Floating badge atas */}
+                <div className="apple-glass absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold text-[#1c1c1e] shadow-sm">
+                  <span className="h-2 w-2 rounded-full bg-[#34C759]" />
+                  <span>Auto-Sync Cloud</span>
+                </div>
+
+                {/* Info bawah di atas gambar */}
+                <div className="absolute bottom-3.5 left-4 right-4 flex items-end justify-between gap-2 text-white">
+                  <div>
+                    <p className="text-[11px] font-medium text-blue-100/90">Total Saldo Terintegrasi</p>
+                    <p className="text-xl font-bold tracking-tight tabular-nums">Rp 12.890.000</p>
+                  </div>
+                  <div className="flex -space-x-1.5">
+                    {["BCA", "Mandiri", "GoPay", "SeaBank", "OVO"].map((p) => (
+                      <BankLogo
+                        key={p}
+                        provider={p}
+                        className="h-7 w-7 rounded-full ring-2 ring-white/85"
+                      />
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
