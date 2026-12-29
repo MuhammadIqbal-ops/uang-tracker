@@ -273,51 +273,55 @@ export default function Home() {
   const load = useCallback(async () => {
     setLoading(true);
     try {
-      const q = search ? `&q=${encodeURIComponent(search)}` : "";
-      const [txRes, budRes, walRes, goalRes, debtRes, recRes, assetRes, wishRes, profRes] = await Promise.all([
-        fetch(`/api/transactions?month=${month}${q}`, { cache: "no-store" }),
-        fetch(`/api/budgets?month=${month}`, { cache: "no-store" }),
-        fetch("/api/wallets", { cache: "no-store" }),
-        fetch("/api/goals", { cache: "no-store" }),
-        fetch("/api/debts", { cache: "no-store" }),
-        fetch("/api/recurring", { cache: "no-store" }),
-        fetch("/api/assets", { cache: "no-store" }),
-        fetch("/api/wishlists", { cache: "no-store" }),
-        fetch("/api/profile", { cache: "no-store" }),
-      ]);
-      if (
-        handleAuthError(txRes) ||
-        handleAuthError(budRes) ||
-        handleAuthError(walRes) ||
-        handleAuthError(goalRes) ||
-        handleAuthError(debtRes) ||
-        handleAuthError(recRes) ||
-        handleAuthError(assetRes) ||
-        handleAuthError(wishRes)
-      ) {
-        return;
+      const cacheKey = `uang_dash_${month}`;
+      if (!search) {
+        try {
+          const cached = sessionStorage.getItem(cacheKey);
+          if (cached) {
+            const c = JSON.parse(cached);
+            if (c.transactions) setData(c.transactions);
+            if (c.budgets) setBudgets(c.budgets);
+            if (c.wallets) setWallets(c.wallets);
+            if (c.goals) setGoals(c.goals);
+            if (c.debts) setDebts(c.debts);
+            if (c.recurring) setRecurring(c.recurring);
+            if (c.assets) setAssets(c.assets);
+            if (c.wishlists) setWishlists(c.wishlists);
+          }
+        } catch {}
       }
-      if (!txRes.ok) throw new Error((await txRes.json().catch(() => ({}))).error ?? "Gagal memuat transaksi");
-      if (!budRes.ok) throw new Error((await budRes.json().catch(() => ({}))).error ?? "Gagal memuat anggaran");
-      if (!walRes.ok) throw new Error((await walRes.json().catch(() => ({}))).error ?? "Gagal memuat dompet");
-      if (!goalRes.ok) throw new Error((await goalRes.json().catch(() => ({}))).error ?? "Gagal memuat target menabung");
-      if (!debtRes.ok) throw new Error((await debtRes.json().catch(() => ({}))).error ?? "Gagal memuat hutang/piutang");
-      if (!recRes.ok) throw new Error((await recRes.json().catch(() => ({}))).error ?? "Gagal memuat tagihan rutin");
-      if (!assetRes.ok) throw new Error((await assetRes.json().catch(() => ({}))).error ?? "Gagal memuat aset");
-      if (!wishRes.ok) throw new Error((await wishRes.json().catch(() => ({}))).error ?? "Gagal memuat wishlist");
 
-      setData(await txRes.json());
-      setBudgets((await budRes.json()).budgets);
-      setWallets((await walRes.json()).wallets);
-      setGoals((await goalRes.json()).goals);
-      setDebts((await debtRes.json()).debts);
-      setRecurring((await recRes.json()).recurring);
-      setAssets((await assetRes.json()).assets);
-      setWishlists((await wishRes.json()).wishlists);
-      if (profRes.ok) {
-        const prof = await profRes.json();
-        if (prof.name) setProfileName(prof.name);
-        setProfileAvatar(prof.avatar ?? null);
+      const q = search ? `&q=${encodeURIComponent(search)}` : "";
+      const res = await fetch(`/api/dashboard?month=${month}${q}`, { cache: "no-store" });
+      if (handleAuthError(res)) return;
+      if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error ?? "Gagal memuat data");
+
+      const dash = await res.json();
+      setData(dash.transactions);
+      setBudgets(dash.budgets);
+      setWallets(dash.wallets);
+      setGoals(dash.goals);
+      setDebts(dash.debts);
+      setRecurring(dash.recurring);
+      setAssets(dash.assets);
+      setWishlists(dash.wishlists);
+      if (dash.profile) {
+        if (dash.profile.name) setProfileName(dash.profile.name);
+        setProfileAvatar(dash.profile.avatar ?? null);
+      }
+      if (!search) {
+        try {
+          sessionStorage.setItem(cacheKey, JSON.stringify({
+            transactions: dash.transactions,
+            budgets: dash.budgets,
+            wallets: dash.wallets,
+            goals: dash.goals,
+            debts: dash.debts,
+            recurring: dash.recurring,
+            assets: dash.assets,
+            wishlists: dash.wishlists,
+          }));
+        } catch {}
       }
       setError(null);
     } catch (e) {
