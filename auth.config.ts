@@ -2,6 +2,7 @@ import type { NextAuthConfig } from "next-auth";
 
 // Konfigurasi yang aman dijalankan di Edge (middleware) — tanpa akses database.
 export const authConfig = {
+  trustHost: true,
   pages: { signIn: "/login" },
   session: { strategy: "jwt" },
   providers: [],
