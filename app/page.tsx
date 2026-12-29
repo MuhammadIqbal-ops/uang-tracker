@@ -123,6 +123,7 @@ export default function Home() {
   const [month, setMonth] = useState(thisMonthLocal());
   const [filter, setFilter] = useState<"all" | TxType>("all");
   const [walletFilter, setWalletFilter] = useState<string>("all");
+  const [categoryFilter, setCategoryFilter] = useState<string>("all");
   const [query, setQuery] = useState("");
   const [search, setSearch] = useState("");
   const [data, setData] = useState<ApiResponse>(EMPTY);
@@ -864,9 +865,12 @@ export default function Home() {
   const visible = useMemo(
     () =>
       data.items.filter(
-        (t) => (filter === "all" || t.type === filter) && (walletFilter === "all" || t.walletId === walletFilter),
+        (t) =>
+          (filter === "all" || t.type === filter) &&
+          (walletFilter === "all" || t.walletId === walletFilter) &&
+          (categoryFilter === "all" || t.category === categoryFilter),
       ),
-    [data.items, filter, walletFilter],
+    [data.items, filter, walletFilter, categoryFilter],
   );
 
   async function saveProfile(payload: { name: string; avatar?: string | null; currentPassword?: string; newPassword?: string }): Promise<boolean> {
@@ -1026,8 +1030,28 @@ export default function Home() {
 
       {toast && <ToastAlert toast={toast} onDismiss={() => setToast(null)} />}
 
-      <div className={`mt-6 transition md:mt-8 ${loading ? "opacity-60" : ""}`}>
-        {tab === "home" && (
+      <div className={`mt-6 transition md:mt-8 ${loading && data.items.length > 0 ? "opacity-70" : ""}`}>
+        {loading && data.items.length === 0 && wallets.length === 0 ? (
+          <div className="animate-fade-up space-y-5 md:grid md:grid-cols-12 md:gap-8 md:space-y-0">
+            <div className="space-y-4 md:col-span-5">
+              <div className="skeleton h-48 rounded-3xl" />
+              <div className="grid grid-cols-4 gap-2">
+                {[0, 1, 2, 3].map((i) => (
+                  <div key={i} className="skeleton h-20 rounded-2xl" />
+                ))}
+              </div>
+              <div className="skeleton h-16 rounded-[20px]" />
+            </div>
+            <div className="space-y-4 md:col-span-7">
+              <div className="skeleton h-36 rounded-[22px]" />
+              <div className="skeleton h-16 rounded-[20px]" />
+              <div className="skeleton h-16 rounded-[20px]" />
+              <div className="skeleton h-16 rounded-[20px]" />
+            </div>
+          </div>
+        ) : (
+          <>
+            {tab === "home" && (
           <div key="home" className="animate-fade-up space-y-7 md:grid md:grid-cols-12 md:items-start md:gap-8 md:space-y-0">
             <div className="min-w-0 space-y-4 md:col-span-5">
               <BalanceCard
@@ -1241,9 +1265,28 @@ export default function Home() {
               </div>
             )}
 
+            {data.items.length > 0 && (
+              <div className="no-scrollbar flex gap-1.5 overflow-x-auto pb-1">
+                {["all", ...Array.from(new Set(data.items.map((t) => t.category)))].map((cat) => (
+                  <button
+                    key={cat}
+                    onClick={() => setCategoryFilter(cat)}
+                    className={`shrink-0 rounded-full px-3 py-1 text-[11px] font-semibold transition ${
+                      categoryFilter === cat
+                        ? "bg-[#007AFF] text-white shadow-sm"
+                        : "bg-[#f2f2f7] text-[#636366] hover:bg-[#e5e5ea] hover:text-[#1c1c1e]"
+                    }`}
+                  >
+                    {cat === "all" ? "Semua Kategori" : cat}
+                  </button>
+                ))}
+              </div>
+            )}
+
             <TransactionList
               items={visible}
               onSelect={(tx) => openSheet(tx)}
+              onAdd={() => openSheet(null, "expense")}
               emptyText={search ? `Tidak ada hasil untuk "${search}".` : "Belum ada transaksi."}
             />
           </div>
@@ -1382,6 +1425,8 @@ export default function Home() {
               />
             </div>
           </div>
+        )}
+          </>
         )}
       </div>
 
