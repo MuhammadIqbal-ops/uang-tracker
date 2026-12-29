@@ -5,12 +5,12 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { signIn } from "next-auth/react";
-import { ArrowRight, Check, Eye, EyeOff, Loader2, Lock } from "lucide-react";
+import { ArrowRight, Eye, EyeOff, Loader2, Lock } from "lucide-react";
 import { BankLogo } from "@/components/bank-logo";
 
 type Mode = "login" | "register";
 
-/** Halaman Login & Daftar bergaya Apple UI (iCloud / Apple Wallet Split Layout). */
+/** Halaman Login & Daftar Full-Screen Split bergaya Apple UI (clean, lega, & modern). */
 export function AuthForm({ mode }: { mode: Mode }) {
   const router = useRouter();
   const [name, setName] = useState("");
@@ -50,79 +50,59 @@ export function AuthForm({ mode }: { mode: Mode }) {
     router.refresh();
   }
 
-  const inputClass =
-    "w-full rounded-[14px] border border-black/[0.08] bg-[#f2f2f7]/80 px-4 py-3 text-[15px] text-[#1c1c1e] placeholder:text-[#8e8e93] outline-none transition focus:border-[#007AFF] focus:bg-white focus:ring-4 focus:ring-[#007AFF]/15";
-
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-[#f2f2f7]">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-white">
       <div className="grid min-h-dvh grid-cols-1 lg:grid-cols-2">
-        {/* Kiri: Apple-style Light Titanium / Blue Showcase */}
-        <div className="animate-slide-left relative hidden flex-col justify-between overflow-hidden bg-gradient-to-br from-[#f5f5f7] via-[#edf3ff] to-[#dce8ff] p-12 text-[#1c1c1e] xl:p-16 lg:flex">
-          {/* Soft ambient Apple glow */}
-          <div className="pointer-events-none absolute -left-20 -top-20 h-96 w-96 rounded-full bg-[#007AFF]/15 blur-[100px]" />
-          <div className="pointer-events-none absolute -bottom-24 -right-20 h-96 w-96 rounded-full bg-[#34C759]/12 blur-[100px]" />
+        {/* Kiri: Showcase Ilustrasi Penuh Layar ala Apple */}
+        <div className="animate-slide-left relative hidden flex-col justify-between overflow-hidden bg-gradient-to-br from-[#0A84FF] via-[#0066EB] to-[#002D7A] p-12 text-white xl:p-16 lg:flex">
+          {/* Ambient soft light */}
+          <div className="pointer-events-none absolute -left-24 -top-24 h-96 w-96 rounded-full bg-white/15 blur-[100px]" />
+          <div className="pointer-events-none absolute -bottom-24 -right-24 h-96 w-96 rounded-full bg-sky-300/20 blur-[100px]" />
 
-          {/* Brand */}
+          {/* Top Brand */}
           <div className="relative flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-[14px] bg-[#007AFF] shadow-md shadow-[#007AFF]/25">
+            <div className="flex h-10 w-10 items-center justify-center rounded-[13px] bg-white/15 backdrop-blur-md ring-1 ring-white/25">
               <Image src="/logo.svg" alt="Uang Tracker" width={22} height={22} unoptimized className="h-5 w-5" />
             </div>
-            <span className="text-[17px] font-semibold tracking-tight text-[#1c1c1e]">Uang Tracker</span>
+            <span className="text-[17px] font-semibold tracking-tight">Uang Tracker</span>
           </div>
 
-          {/* Center Ilustrasi + Apple Typography */}
-          <div className="relative my-auto max-w-lg py-4">
-            <div className="mb-6 rounded-[28px] bg-gradient-to-br from-[#0a84ff] via-[#0066eb] to-[#003594] p-6 shadow-[0_24px_48px_-16px_rgba(0,122,255,0.38)] ring-1 ring-white/25">
-              <img
-                src="/login-illustration.svg"
-                alt="Ilustrasi Pengelolaan Keuangan"
-                className="animate-float mx-auto h-52 w-auto object-contain xl:h-56"
-              />
-            </div>
-
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#007AFF]">
-              Apple-Inspired Finance
-            </p>
-            <h2 className="mt-2 text-3xl font-bold leading-[1.15] tracking-tight text-[#1c1c1e] xl:text-[2.5rem]">
-              Keuangan rapi, tabungan tercapai.
+          {/* Center: Ilustrasi Lega + Copy Singkat */}
+          <div className="relative my-auto flex flex-col items-center text-center">
+            <img
+              src="/login-illustration.svg"
+              alt="Ilustrasi Uang Tracker"
+              className="animate-float w-full max-w-[26rem] drop-shadow-[0_24px_40px_rgba(0,0,0,0.28)]"
+            />
+            <h2 className="mt-8 max-w-md text-3xl font-bold leading-tight tracking-tight xl:text-4xl">
+              Keuangan terkendali, tabungan terwujud.
             </h2>
-            <p className="mt-3 text-[15px] leading-relaxed text-[#636366]">
-              Catat transaksi harian, pantau kartu rekening bank &amp; e-wallet Indonesia, dan jaga arus kas dengan desain yang bersih.
+            <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-blue-100/85">
+              Pantau seluruh rekening bank, e-wallet, dan target menabungmu dengan desain yang bersih.
             </p>
-
-            <ul className="mt-5 space-y-2 text-[13px] font-medium text-[#3a3a3c]">
-              {[
-                "Multi-rekening BCA, Mandiri, BRI, BNI, SeaBank & E-Wallet",
-                "Jatah aman harian otomatis & tantangan menabung",
-                "Sinkronisasi cloud cepat & proteksi kunci PIN",
-              ].map((text) => (
-                <li key={text} className="flex items-center gap-2.5">
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#34C759]/15 text-[#248A3D]">
-                    <Check className="h-3 w-3" strokeWidth={2.5} />
-                  </span>
-                  <span>{text}</span>
-                </li>
-              ))}
-            </ul>
           </div>
 
           {/* Bottom Bank Strip */}
-          <div className="relative flex items-center justify-between border-t border-black/[0.06] pt-5">
-            <span className="text-xs font-medium text-[#8e8e93]">Mendukung Bank &amp; E-Wallet Indonesia</span>
+          <div className="relative flex items-center justify-between border-t border-white/15 pt-5">
+            <span className="text-xs font-medium text-blue-100/80">Bank &amp; E-Wallet Indonesia</span>
             <div className="flex -space-x-1.5">
               {["BCA", "Mandiri", "BRI", "BNI", "SeaBank", "GoPay", "OVO", "DANA"].map((p) => (
-                <BankLogo key={p} provider={p} className="h-6 w-6 rounded-full ring-2 ring-[#edf3ff] transition hover:-translate-y-0.5 hover:scale-110" />
+                <BankLogo
+                  key={p}
+                  provider={p}
+                  className="h-6 w-6 rounded-full ring-2 ring-[#004BB8] transition hover:-translate-y-0.5 hover:scale-110"
+                />
               ))}
             </div>
           </div>
         </div>
 
-        {/* Kanan: Pure White Apple Sign-In Card */}
-        <div className="animate-slide-right flex flex-col justify-center bg-white px-6 py-8 sm:px-12 lg:px-16 xl:px-24">
-          <div className="mx-auto w-full max-w-[23rem]">
-            {/* Mobile Hero Showcase */}
-            <div className="relative mb-6 overflow-hidden rounded-[24px] bg-gradient-to-br from-[#0a84ff] via-[#0066eb] to-[#003594] p-4 text-white shadow-[0_16px_32px_-12px_rgba(0,122,255,0.4)] lg:hidden">
-              <div className="flex items-center justify-between gap-2">
+        {/* Kanan: Pure Apple Sign-In Panel */}
+        <div className="animate-slide-right flex flex-col justify-center bg-white px-6 py-10 sm:px-12 lg:px-16 xl:px-24">
+          <div className="mx-auto w-full max-w-[22.5rem]">
+            {/* Mobile Hero Illustration */}
+            <div className="mb-7 overflow-hidden rounded-[26px] bg-gradient-to-br from-[#0A84FF] via-[#0066EB] to-[#002D7A] p-4 text-white shadow-[0_18px_36px_-14px_rgba(0,122,255,0.45)] lg:hidden">
+              <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <div className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-white/15 ring-1 ring-white/25">
                     <Image src="/logo.svg" alt="Uang Tracker" width={18} height={18} unoptimized className="h-4 w-4" />
@@ -130,93 +110,69 @@ export function AuthForm({ mode }: { mode: Mode }) {
                   <span className="text-sm font-semibold tracking-tight">Uang Tracker</span>
                 </div>
                 <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] font-semibold backdrop-blur-sm">
-                  Smart Finance
+                  Personal Finance
                 </span>
               </div>
               <img
                 src="/login-illustration.svg"
-                alt="Ilustrasi Pengelolaan Keuangan"
+                alt="Ilustrasi Uang Tracker"
                 className="animate-float mx-auto mt-2 h-32 w-auto object-contain"
               />
             </div>
 
-            <div className="mb-6 text-center lg:text-left">
+            {/* Desktop App Icon + Heading */}
+            <div className="mb-7 text-center lg:text-left">
+              <div className="mx-auto mb-4 hidden h-12 w-12 items-center justify-center rounded-[14px] bg-[#007AFF] shadow-lg shadow-[#007AFF]/25 lg:mx-0 lg:flex">
+                <Image src="/logo.svg" alt="Uang Tracker" width={26} height={26} unoptimized className="h-6 w-6" />
+              </div>
               <h1 className="text-2xl font-bold tracking-tight text-[#1c1c1e] sm:text-[1.75rem]">
-                {isRegister ? "Buat Akun Baru" : "Masuk ke Uang Tracker"}
+                {isRegister ? "Buat Akun" : "Masuk"}
               </h1>
-              <p className="mt-1 text-sm text-[#8e8e93]">
+              <p className="mt-1.5 text-sm text-[#8e8e93]">
                 {isRegister
-                  ? "Lengkapi data di bawah untuk mulai mencatat."
-                  : "Gunakan email dan password yang terdaftar."}
+                  ? "Daftar untuk mulai mencatat keuangan dan tabungan."
+                  : "Masuk ke akun Uang Tracker Anda."}
               </p>
             </div>
 
-            {/* Apple Segmented Control */}
-            <div className="mb-5 grid grid-cols-2 gap-1 rounded-[14px] bg-[#f2f2f7] p-1 text-xs font-semibold">
-              <Link
-                href="/login"
-                className={`rounded-[10px] py-2 text-center transition ${
-                  !isRegister ? "bg-white text-[#1c1c1e] shadow-sm" : "text-[#8e8e93] hover:text-[#1c1c1e]"
-                }`}
-              >
-                Masuk
-              </Link>
-              <Link
-                href="/register"
-                className={`rounded-[10px] py-2 text-center transition ${
-                  isRegister ? "bg-white text-[#1c1c1e] shadow-sm" : "text-[#8e8e93] hover:text-[#1c1c1e]"
-                }`}
-              >
-                Daftar
-              </Link>
-            </div>
-
             <form onSubmit={handleSubmit} className="space-y-3.5">
-              {isRegister && (
-                <div>
-                  <label className="mb-1 block text-xs font-semibold text-[#636366]">Nama Lengkap</label>
+              {/* iOS Grouped Inputs */}
+              <div className="overflow-hidden rounded-[16px] border border-black/[0.1] bg-[#f2f2f7]/60 divide-y divide-black/[0.08] focus-within:border-[#007AFF] focus-within:ring-4 focus-within:ring-[#007AFF]/12">
+                {isRegister && (
                   <input
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     required
                     maxLength={100}
-                    className={inputClass}
-                    placeholder="Nama lengkap Anda"
+                    className="w-full bg-transparent px-4 py-3.5 text-[15px] text-[#1c1c1e] placeholder:text-[#8e8e93] outline-none focus:bg-white"
+                    placeholder="Nama Lengkap"
                   />
-                </div>
-              )}
-
-              <div>
-                <label className="mb-1 block text-xs font-semibold text-[#636366]">Email</label>
+                )}
                 <input
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
-                  className={inputClass}
-                  placeholder="nama@email.com"
+                  className="w-full bg-transparent px-4 py-3.5 text-[15px] text-[#1c1c1e] placeholder:text-[#8e8e93] outline-none focus:bg-white"
+                  placeholder="Email"
                   autoComplete="email"
                 />
-              </div>
-
-              <div>
-                <label className="mb-1 block text-xs font-semibold text-[#636366]">Password</label>
-                <div className="relative">
+                <div className="relative flex items-center">
                   <input
                     type={showPassword ? "text" : "password"}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     required
                     minLength={isRegister ? 8 : undefined}
-                    className={`${inputClass} pr-11`}
-                    placeholder={isRegister ? "Minimal 8 karakter" : "••••••••"}
+                    className="w-full bg-transparent px-4 py-3.5 pr-11 text-[15px] text-[#1c1c1e] placeholder:text-[#8e8e93] outline-none focus:bg-white"
+                    placeholder={isRegister ? "Password (min. 8 karakter)" : "Password"}
                     autoComplete={isRegister ? "new-password" : "current-password"}
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((v) => !v)}
                     aria-label={showPassword ? "Sembunyikan password" : "Lihat password"}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-[#8e8e93] transition hover:text-[#1c1c1e]"
+                    className="absolute right-3 rounded-full p-1 text-[#8e8e93] transition hover:text-[#1c1c1e]"
                   >
                     {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
@@ -232,14 +188,21 @@ export function AuthForm({ mode }: { mode: Mode }) {
               <button
                 type="submit"
                 disabled={busy}
-                className="mt-2 flex w-full items-center justify-center gap-2 rounded-[14px] bg-[#007AFF] py-3.5 text-[15px] font-semibold text-white shadow-lg shadow-[#007AFF]/25 transition hover:brightness-110 active:scale-[0.98] disabled:opacity-60"
+                className="flex w-full items-center justify-center gap-2 rounded-[14px] bg-[#007AFF] py-3.5 text-[15px] font-semibold text-white shadow-lg shadow-[#007AFF]/25 transition hover:brightness-110 active:scale-[0.98] disabled:opacity-60"
               >
                 {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <ArrowRight className="h-4 w-4" />}
-                <span>{busy ? (isRegister ? "Mendaftarkan..." : "Memproses...") : isRegister ? "Buat Akun" : "Lanjutkan"}</span>
+                <span>{busy ? (isRegister ? "Mendaftarkan..." : "Memproses...") : isRegister ? "Buat Akun" : "Masuk"}</span>
               </button>
             </form>
 
-            <div className="mt-7 flex items-center justify-center gap-1.5 text-[11px] text-[#8e8e93]">
+            <p className="mt-6 text-center text-sm text-[#8e8e93]">
+              {isRegister ? "Sudah punya akun?" : "Belum punya akun?"}{" "}
+              <Link href={isRegister ? "/login" : "/register"} className="font-semibold text-[#007AFF] hover:underline">
+                {isRegister ? "Masuk" : "Daftar sekarang"}
+              </Link>
+            </p>
+
+            <div className="mt-8 flex items-center justify-center gap-1.5 text-[11px] text-[#8e8e93]">
               <Lock className="h-3 w-3 text-[#34C759]" />
               <span>Terenkripsi &amp; tersinkronisasi aman</span>
             </div>
