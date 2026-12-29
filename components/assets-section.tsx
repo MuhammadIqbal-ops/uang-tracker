@@ -49,7 +49,7 @@ export function AssetsSection({
           </div>
         </div>
       ) : (
-        <ul className="space-y-2.5">
+        <ul className="stagger-children space-y-2.5">
           {assets.map((a) => (
             <li key={a.id} className="surface flex flex-wrap items-center justify-between gap-2.5 rounded-[20px] p-3.5 sm:flex-nowrap">
               <div className="flex min-w-0 flex-1 basis-44 items-center gap-3">

@@ -22,7 +22,7 @@ export function TransactionList({ items, onSelect, emptyText = "Belum ada transa
   }
 
   return (
-    <ul className="space-y-2.5">
+    <ul className="stagger-children space-y-2.5">
       {items.map((t) => {
         const isIncome = t.type === "income";
         const walletMeta = t.walletProvider ? getWalletProvider(t.walletProvider) : null;

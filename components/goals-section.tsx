@@ -47,7 +47,7 @@ export function GoalsSection({
           </button>
         </div>
       ) : (
-        <ul className="space-y-3">
+        <ul className="stagger-children space-y-3">
           {goals.map((g) => {
             const pct = g.targetAmount > 0 ? Math.min(100, Math.round((g.savedAmount / g.targetAmount) * 100)) : 0;
             const done = g.savedAmount >= g.targetAmount;

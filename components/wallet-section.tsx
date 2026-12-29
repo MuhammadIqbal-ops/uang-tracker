@@ -263,7 +263,7 @@ export function WalletsView({
           Belum ada kartu rekening bank atau e-wallet. Pilih salah satu preset di atas untuk mulai mencatat saldo per akun.
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="stagger-children grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {wallets.map((w) => {
             const meta = getWalletProvider(w.provider);
             const isRevealed = revealedId === w.id;

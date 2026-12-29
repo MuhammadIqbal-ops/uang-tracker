@@ -57,10 +57,10 @@ export function AuthForm({ mode }: { mode: Mode }) {
     <div className="fixed inset-0 z-50 overflow-y-auto bg-white">
       <div className="grid min-h-dvh grid-cols-1 lg:grid-cols-2">
         {/* Kiri: Panel Ilustrasi Penuh Layar */}
-        <div className="relative hidden flex-col justify-between overflow-hidden bg-gradient-to-br from-[#EEF4FF] via-[#F5F8FF] to-[#E0ECFF] p-10 xl:p-14 lg:flex">
+        <div className="animate-slide-left relative hidden flex-col justify-between overflow-hidden bg-gradient-to-br from-[#EEF4FF] via-[#F5F8FF] to-[#E0ECFF] p-10 xl:p-14 lg:flex">
           {/* Brand */}
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#007AFF] shadow-md shadow-[#007AFF]/25">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#007AFF] shadow-md shadow-[#007AFF]/25 transition hover:scale-105">
               <Image src="/logo.svg" alt="Uang Tracker" width={24} height={24} unoptimized className="h-6 w-6" />
             </div>
             <span className="text-lg font-bold tracking-tight text-slate-900">Uang Tracker</span>
@@ -71,9 +71,9 @@ export function AuthForm({ mode }: { mode: Mode }) {
             <img
               src="/login-illustration.svg"
               alt="Ilustrasi Pengelolaan Keuangan"
-              className="max-h-[400px] w-full max-w-md object-contain drop-shadow-sm"
+              className="animate-float max-h-[400px] w-full max-w-md object-contain drop-shadow-sm"
             />
-            <div className="mt-6 max-w-md text-center">
+            <div className="animate-fade-up mt-6 max-w-md text-center">
               <h2 className="text-2xl font-bold tracking-tight text-slate-900">
                 Catat Keuangan &amp; Tabungan Lebih Rapi
               </h2>
@@ -88,14 +88,14 @@ export function AuthForm({ mode }: { mode: Mode }) {
             <span className="text-xs font-medium text-slate-500">Mendukung Bank &amp; E-Wallet Indonesia</span>
             <div className="flex -space-x-1.5">
               {["BCA", "Mandiri", "BRI", "BNI", "SeaBank", "GoPay", "OVO", "DANA"].map((p) => (
-                <BankLogo key={p} provider={p} className="h-6 w-6 rounded-full ring-2 ring-[#EEF4FF]" />
+                <BankLogo key={p} provider={p} className="h-6 w-6 rounded-full ring-2 ring-[#EEF4FF] transition hover:-translate-y-0.5 hover:scale-110" />
               ))}
             </div>
           </div>
         </div>
 
         {/* Kanan: Form Login / Daftar Bersih */}
-        <div className="flex flex-col justify-center px-6 py-10 sm:px-12 lg:px-16 xl:px-24">
+        <div className="animate-slide-right flex flex-col justify-center px-6 py-10 sm:px-12 lg:px-16 xl:px-24">
           <div className="mx-auto w-full max-w-sm">
             {/* Brand Mobile */}
             <div className="mb-8 flex items-center gap-2.5 lg:hidden">
