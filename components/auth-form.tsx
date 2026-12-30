@@ -56,8 +56,8 @@ export function AuthForm({ mode }: { mode: Mode }) {
       <div className="flex min-h-dvh flex-col lg:grid lg:grid-cols-2">
         {/* Desktop Left: Clean Full-Height Royal Blue Showcase */}
         <div className="animate-slide-left fintech-hero relative hidden flex-col justify-between overflow-hidden p-12 text-white xl:p-16 lg:flex">
-          <div className="pointer-events-none absolute -left-24 -top-24 h-96 w-96 rounded-full bg-sky-400/15 blur-[100px]" />
-          <div className="pointer-events-none absolute -bottom-24 -right-24 h-96 w-96 rounded-full bg-blue-400/20 blur-[100px]" />
+          <div className="animate-orb pointer-events-none absolute -left-24 -top-24 h-96 w-96 rounded-full bg-sky-400/20 blur-[100px]" />
+          <div className="animate-orb pointer-events-none absolute -bottom-24 -right-24 h-96 w-96 rounded-full bg-blue-400/25 blur-[100px]" style={{ animationDelay: "3s" }} />
 
           {/* Top Brand */}
           <div className="relative flex items-center gap-3">
@@ -69,7 +69,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
 
           {/* Center: Clean 3-line Headline + Illustration */}
           <div className="relative my-auto flex flex-col items-center text-center">
-            <h2 className="max-w-sm text-4xl font-bold leading-[1.12] tracking-tight xl:text-[2.75rem]">
+            <h2 className="animate-fade-up max-w-sm text-4xl font-bold leading-[1.12] tracking-tight xl:text-[2.75rem]">
               Modern Tools
               <br />
               for Modern
@@ -100,8 +100,11 @@ export function AuthForm({ mode }: { mode: Mode }) {
 
         {/* Mobile Full-Screen Onboarding (Screen 2 exact layout) */}
         {!showMobileForm && (
-          <div className="flex min-h-dvh flex-col items-center justify-between px-6 pb-10 pt-14 text-center text-white lg:hidden">
-            <h2 className="text-[2rem] font-bold leading-[1.12] tracking-tight">
+          <div className="relative flex min-h-dvh flex-col items-center justify-between overflow-hidden px-6 pb-10 pt-14 text-center text-white lg:hidden">
+            <div className="animate-orb pointer-events-none absolute -right-16 top-16 h-60 w-60 rounded-full bg-sky-400/20 blur-3xl" />
+            <div className="animate-orb pointer-events-none absolute -left-16 bottom-24 h-60 w-60 rounded-full bg-blue-400/20 blur-3xl" style={{ animationDelay: "2.5s" }} />
+
+            <h2 className="animate-fade-up relative text-[2rem] font-bold leading-[1.12] tracking-tight">
               Modern Tools
               <br />
               for Modern
@@ -112,10 +115,10 @@ export function AuthForm({ mode }: { mode: Mode }) {
             <img
               src="/login-illustration.svg"
               alt="Modern Tools for Modern Finance"
-              className="animate-float my-auto w-full max-w-[19.5rem]"
+              className="animate-float relative my-auto w-full max-w-[19.5rem]"
             />
 
-            <div className="flex w-full max-w-[20rem] flex-col items-center gap-5">
+            <div className="animate-fade-up relative flex w-full max-w-[20rem] flex-col items-center gap-5" style={{ animationDelay: "0.12s" }}>
               <div className="flex items-center gap-1.5">
                 <span className="h-1.5 w-4 rounded-full bg-white" />
                 <span className="h-1.5 w-1.5 rounded-full bg-white/35" />
@@ -134,9 +137,9 @@ export function AuthForm({ mode }: { mode: Mode }) {
                   type="button"
                   aria-label="Lanjut ke halaman masuk"
                   onClick={() => setShowMobileForm(true)}
-                  className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full bg-white text-[#071A47] shadow-xl transition hover:bg-blue-50 active:scale-95"
+                  className="group flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full bg-white text-[#071A47] shadow-xl transition hover:bg-blue-50 active:scale-95"
                 >
-                  <ArrowRight className="h-5 w-5" />
+                  <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5" />
                 </button>
               </div>
             </div>
@@ -145,12 +148,12 @@ export function AuthForm({ mode }: { mode: Mode }) {
 
         {/* Mobile Top Royal Blue Hero (when form is open) */}
         {showMobileForm && (
-          <div className="relative flex flex-col items-center px-6 pb-6 pt-6 text-center text-white lg:hidden">
+          <div className="animate-fade-up relative flex flex-col items-center px-6 pb-6 pt-6 text-center text-white lg:hidden">
             <div className="flex w-full items-center justify-between">
               <button
                 type="button"
                 onClick={() => setShowMobileForm(false)}
-                className="glass-pill-badge rounded-full px-3 py-1 text-[11px] font-semibold"
+                className="glass-pill-badge rounded-full px-3 py-1 text-[11px] font-semibold transition active:scale-95"
               >
                 ← Kembali
               </button>
@@ -167,7 +170,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
 
         {/* Form Panel: White Rounded-Top Sheet on Mobile, Clean Right Panel on Desktop */}
         <div
-          className={`animate-slide-right flex-1 flex-col justify-center rounded-t-[32px] bg-white px-6 pb-10 pt-8 shadow-[0_-16px_40px_rgba(7,26,71,0.3)] sm:px-12 lg:flex lg:rounded-none lg:px-16 lg:py-10 lg:shadow-none xl:px-24 ${
+          className={`animate-sheet-up lg:animate-slide-right flex-1 flex-col justify-center rounded-t-[32px] bg-white px-6 pb-10 pt-8 shadow-[0_-16px_40px_rgba(7,26,71,0.3)] sm:px-12 lg:flex lg:rounded-none lg:px-16 lg:py-10 lg:shadow-none xl:px-24 ${
             showMobileForm ? "flex" : "hidden"
           }`}
         >

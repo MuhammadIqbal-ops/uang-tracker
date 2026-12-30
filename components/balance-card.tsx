@@ -76,8 +76,8 @@ export function BalanceCard({
     <section>
       <div className="fintech-hero relative overflow-hidden rounded-[32px] px-5 pt-5 text-white sm:px-6 sm:pt-6">
         {/* Ambient radial glow */}
-        <div className="pointer-events-none absolute -right-14 -top-14 h-44 w-44 rounded-full bg-blue-400/15 blur-3xl" />
-        <div className="pointer-events-none absolute -left-12 bottom-6 h-40 w-40 rounded-full bg-sky-400/20 blur-3xl" />
+        <div className="animate-orb pointer-events-none absolute -right-14 -top-14 h-44 w-44 rounded-full bg-sky-400/20 blur-3xl" />
+        <div className="animate-orb pointer-events-none absolute -left-12 bottom-6 h-40 w-40 rounded-full bg-blue-400/25 blur-3xl" style={{ animationDelay: "2.5s" }} />
 
         {/* Top bar: Avatar + Currency + Eye + Bell */}
         <div className="relative flex items-center justify-between gap-2">
@@ -128,7 +128,7 @@ export function BalanceCard({
               >
                 <Bell className="h-3.5 w-3.5" />
                 {hasReminders && (
-                  <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-rose-400 ring-1 ring-[#052164]" />
+                  <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 animate-pulse rounded-full bg-rose-400 ring-1 ring-[#071A47]" />
                 )}
               </button>
             )}
@@ -136,7 +136,7 @@ export function BalanceCard({
         </div>
 
         {/* Centered Balance Display */}
-        <div className="relative mt-5 text-center">
+        <div className="animate-fade-up relative mt-5 text-center">
           <p className="text-xs font-medium tracking-wide text-blue-100/80">Total saldo</p>
           <p className="mt-1.5 break-words text-[34px] font-bold leading-none tracking-tight tabular-nums sm:text-[42px]">
             {privateMode ? (
@@ -152,7 +152,7 @@ export function BalanceCard({
           </p>
 
           <div className="mt-3 flex justify-center">
-            <div className="glass-pill-badge inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium">
+            <div className="glass-pill-badge inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium transition hover:bg-white/20">
               {positive ? (
                 <ArrowUpRight className="h-3.5 w-3.5 text-sky-300" />
               ) : (
@@ -169,13 +169,13 @@ export function BalanceCard({
         </div>
 
         {/* Stacked Translucent Glass Cards peeking from bottom */}
-        <div className="relative mt-6">
-          <div className="mx-7 h-2.5 rounded-t-2xl border-t border-white/15 bg-white/[0.08]" />
-          <div className="mx-3.5 h-2.5 rounded-t-2xl border-t border-white/20 bg-white/[0.12]" />
+        <div className="animate-card-rise group relative mt-6" style={{ animationDelay: "0.08s" }}>
+          <div className="mx-7 h-2.5 rounded-t-2xl border-t border-white/15 bg-white/[0.08] transition-transform duration-300 group-hover:-translate-y-1" />
+          <div className="mx-3.5 h-2.5 rounded-t-2xl border-t border-white/20 bg-white/[0.12] transition-transform duration-300 group-hover:-translate-y-0.5" />
           <button
             type="button"
             onClick={onOpenWallets}
-            className="glass-card-stack block w-full rounded-t-[20px] px-4 pb-4 pt-3.5 text-left transition hover:brightness-110 active:scale-[0.99]"
+            className="glass-card-stack card-sheen relative block w-full overflow-hidden rounded-t-[20px] px-4 pb-4 pt-3.5 text-left transition duration-300 hover:brightness-110 active:scale-[0.99]"
           >
             <div className="flex items-center justify-between gap-3">
               <div className="flex min-w-0 items-center gap-3">

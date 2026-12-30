@@ -75,7 +75,8 @@ export function ExpenseBubbles({ items, total, month, onBack, onViewAll }: Props
                   height: `${size}px`,
                   left: `${slot.x}%`,
                   top: `${slot.y}%`,
-                  transform: `translate(-50%, -50%) scale(${isSelected ? 1.07 : 1})`,
+                  animationDelay: `${idx * 0.55}s`,
+                  transform: `translate(-50%, -50%) scale(${isSelected ? 1.08 : 1})`,
                   background: isSelected
                     ? "radial-gradient(circle at 30% 25%, rgba(255,255,255,0.34) 0%, rgba(56,189,248,0.18) 55%, rgba(255,255,255,0.06) 100%)"
                     : "radial-gradient(circle at 30% 25%, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.07) 58%, rgba(255,255,255,0.02) 100%)",
@@ -83,7 +84,7 @@ export function ExpenseBubbles({ items, total, month, onBack, onViewAll }: Props
                     ? "0 14px 32px -6px rgba(14, 165, 233, 0.45), inset 0 1px 2px rgba(255,255,255,0.45)"
                     : "0 10px 26px -8px rgba(2, 10, 38, 0.45), inset 0 1px 1px rgba(255,255,255,0.25)",
                 }}
-                className="group absolute flex flex-col items-center justify-center rounded-full border border-white/15 backdrop-blur-md transition-all duration-300 hover:scale-105"
+                className="animate-bubble group absolute flex flex-col items-center justify-center rounded-full border border-white/15 backdrop-blur-md transition-all duration-300 hover:scale-105"
                 title={`${c.category}: ${formatIDR(c.total)}`}
               >
                 {/* Proportional white progress arc */}
@@ -105,10 +106,12 @@ export function ExpenseBubbles({ items, total, month, onBack, onViewAll }: Props
                     cy="50"
                     r="47.5"
                     fill="none"
-                    stroke="rgba(255,255,255,0.85)"
+                    stroke="rgba(255,255,255,0.88)"
                     strokeWidth="2.4"
                     strokeDasharray={`${Math.max(24, (Math.min(100, pct) / 100) * 298.45)} 298.45`}
                     strokeLinecap="round"
+                    style={{ animationDelay: `${idx * 0.08}s` }}
+                    className="animate-arc-draw"
                   />
                 </svg>
 
