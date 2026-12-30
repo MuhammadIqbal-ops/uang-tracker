@@ -1063,18 +1063,28 @@ export default function Home() {
                 currency={currency}
                 onTogglePrivate={togglePrivateMode}
                 onCycleCurrency={cycleCurrency}
+                wallets={wallets}
+                userInitials={initials}
+                profileAvatar={profileAvatar}
+                onOpenProfile={() => setProfileOpen(true)}
+                onOpenWallets={() => setTab("wallets")}
+                hasReminders={debts.some((d) => !d.paid) || recurring.length > 0}
               />
 
-              <div className="grid grid-cols-4 gap-1.5 sm:gap-2.5">
-                <QuickAction label="Masuk" tone="emerald" onClick={() => openSheet(null, "income")}>
-                  <ArrowDown className="h-4 w-4" />
-                </QuickAction>
-                <QuickAction label="Keluar" tone="rose" onClick={() => openSheet(null, "expense")}>
-                  <ArrowUp className="h-4 w-4" />
-                </QuickAction>
-                <QuickAction
-                  label="Transfer"
-                  tone="sky"
+              {/* Primary Action Row: Deposit / Transfer / Withdraw ala fintech reference */}
+              <div className="flex items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => openSheet(null, "income")}
+                  className="surface flex flex-1 items-center justify-center gap-2 rounded-full py-3 text-xs font-semibold text-[#1c1c1e] transition hover:bg-white/90 active:scale-[0.98]"
+                >
+                  <ArrowUp className="h-4 w-4 rotate-45 text-emerald-600" />
+                  <span>Masuk</span>
+                </button>
+
+                <button
+                  type="button"
+                  aria-label="Transfer antar dompet"
                   onClick={() => {
                     if (wallets.length < 2) {
                       notify("info", "Minimal 2 akun diperlukan", "Tambahkan bank atau e-wallet terlebih dahulu.");
@@ -1083,12 +1093,19 @@ export default function Home() {
                       setTransferOpen(true);
                     }
                   }}
+                  className="surface flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#1c1c1e] transition hover:bg-white/90 active:scale-95"
                 >
                   <ArrowRightLeft className="h-4 w-4" />
-                </QuickAction>
-                <QuickAction label="Patungan" tone="sky" onClick={() => setSplitBillOpen(true)}>
-                  <Users className="h-4 w-4" />
-                </QuickAction>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => openSheet(null, "expense")}
+                  className="surface flex flex-1 items-center justify-center gap-2 rounded-full py-3 text-xs font-semibold text-[#1c1c1e] transition hover:bg-white/90 active:scale-[0.98]"
+                >
+                  <ArrowDown className="h-4 w-4 -rotate-45 text-rose-600" />
+                  <span>Keluar</span>
+                </button>
               </div>
 
               <DailyAllowanceCard
@@ -1098,24 +1115,31 @@ export default function Home() {
                 privateMode={privateMode}
               />
 
-              <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
+              <div className="grid grid-cols-4 gap-1.5 sm:gap-2">
+                <button
+                  onClick={() => setSplitBillOpen(true)}
+                  className="surface flex flex-col items-center justify-center gap-1 rounded-2xl px-1.5 py-2.5 text-[11px] font-semibold text-[#1c1c1e] transition hover:bg-[#e5e5ea]/50 active:scale-[0.98]"
+                >
+                  <Users className="h-3.5 w-3.5 shrink-0 text-[#007AFF]" />
+                  <span className="truncate">Patungan</span>
+                </button>
                 <button
                   onClick={() => setPaydayOpen(true)}
-                  className="surface flex flex-col items-center justify-center gap-1 rounded-2xl px-1.5 py-2.5 text-[11px] font-semibold text-[#1c1c1e] transition hover:bg-[#e5e5ea]/50 active:scale-[0.98] sm:flex-row sm:gap-1.5 sm:px-2.5 sm:text-xs"
+                  className="surface flex flex-col items-center justify-center gap-1 rounded-2xl px-1.5 py-2.5 text-[11px] font-semibold text-[#1c1c1e] transition hover:bg-[#e5e5ea]/50 active:scale-[0.98]"
                 >
                   <Split className="h-3.5 w-3.5 shrink-0 text-[#34C759]" />
                   <span className="truncate">Bagi Gaji</span>
                 </button>
                 <button
                   onClick={() => setShoppingOpen(true)}
-                  className="surface flex flex-col items-center justify-center gap-1 rounded-2xl px-1.5 py-2.5 text-[11px] font-semibold text-[#1c1c1e] transition hover:bg-[#e5e5ea]/50 active:scale-[0.98] sm:flex-row sm:gap-1.5 sm:px-2.5 sm:text-xs"
+                  className="surface flex flex-col items-center justify-center gap-1 rounded-2xl px-1.5 py-2.5 text-[11px] font-semibold text-[#1c1c1e] transition hover:bg-[#e5e5ea]/50 active:scale-[0.98]"
                 >
                   <ListChecks className="h-3.5 w-3.5 shrink-0 text-[#FF9500]" />
                   <span className="truncate">Belanja{shoppingList.length > 0 ? ` (${shoppingList.length})` : ""}</span>
                 </button>
                 <button
                   onClick={() => setInstallmentOpen(true)}
-                  className="surface flex flex-col items-center justify-center gap-1 rounded-2xl px-1.5 py-2.5 text-[11px] font-semibold text-[#1c1c1e] transition hover:bg-[#e5e5ea]/50 active:scale-[0.98] sm:flex-row sm:gap-1.5 sm:px-2.5 sm:text-xs"
+                  className="surface flex flex-col items-center justify-center gap-1 rounded-2xl px-1.5 py-2.5 text-[11px] font-semibold text-[#1c1c1e] transition hover:bg-[#e5e5ea]/50 active:scale-[0.98]"
                 >
                   <Percent className="h-3.5 w-3.5 shrink-0 text-[#5856D6]" />
                   <span className="truncate">Cicilan</span>
@@ -1300,23 +1324,19 @@ export default function Home() {
                 <p className="text-xs text-[#8e8e93]">{formatMonth(month)}</p>
               </div>
 
-              <ExpenseChart items={data.items} month={month} />
-
               {data.categories.length === 0 ? (
                 <div className="surface rounded-[24px] px-4 py-10 text-center text-sm text-[#8e8e93]">Belum ada pengeluaran bulan ini.</div>
               ) : (
-                <>
-                  <ExpenseBubbles items={data.categories.slice(0, 6)} total={expenseTotal} />
-                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    {data.categories.slice(0, 2).map((c) => (
-                      <div key={c.category} className="surface rounded-2xl p-4">
-                        <p className="truncate text-xs font-medium text-[#8e8e93]">{c.category}</p>
-                        <p className="mt-1 truncate text-base font-bold text-[#1c1c1e] tabular-nums">{formatIDR(c.total)}</p>
-                      </div>
-                    ))}
-                  </div>
-                </>
+                <ExpenseBubbles
+                  items={data.categories.slice(0, 6)}
+                  total={expenseTotal}
+                  month={month}
+                  onBack={() => setTab("home")}
+                  onViewAll={() => setTab("activity")}
+                />
               )}
+
+              <ExpenseChart items={data.items} month={month} />
 
               <HealthCard
                 income={data.summary.income}

@@ -53,11 +53,11 @@ export function AuthForm({ mode }: { mode: Mode }) {
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-white">
       <div className="grid min-h-dvh grid-cols-1 lg:grid-cols-2">
-        {/* Kiri: Showcase Ilustrasi Penuh Layar ala Apple */}
-        <div className="animate-slide-left relative hidden flex-col justify-between overflow-hidden bg-gradient-to-br from-[#0A84FF] via-[#0066EB] to-[#002D7A] p-12 text-white xl:p-16 lg:flex">
+        {/* Kiri: Showcase Ilustrasi Penuh Layar ala Modern Fintech */}
+        <div className="animate-slide-left fintech-hero relative hidden flex-col justify-between overflow-hidden p-12 text-white xl:p-16 lg:flex">
           {/* Ambient soft light */}
-          <div className="pointer-events-none absolute -left-24 -top-24 h-96 w-96 rounded-full bg-white/15 blur-[100px]" />
-          <div className="pointer-events-none absolute -bottom-24 -right-24 h-96 w-96 rounded-full bg-sky-300/20 blur-[100px]" />
+          <div className="pointer-events-none absolute -left-24 -top-24 h-96 w-96 rounded-full bg-blue-400/15 blur-[100px]" />
+          <div className="pointer-events-none absolute -bottom-24 -right-24 h-96 w-96 rounded-full bg-sky-400/20 blur-[100px]" />
 
           {/* Top Brand */}
           <div className="relative flex items-center gap-3">
@@ -67,19 +67,30 @@ export function AuthForm({ mode }: { mode: Mode }) {
             <span className="text-[17px] font-semibold tracking-tight">Uang Tracker</span>
           </div>
 
-          {/* Center: Ilustrasi Lega + Copy Singkat */}
+          {/* Center: Modern Tools for Modern Finance + Sleek Dark Card */}
           <div className="relative my-auto flex flex-col items-center text-center">
-            <img
-              src="/login-illustration.svg"
-              alt="Ilustrasi Uang Tracker"
-              className="animate-float w-full max-w-[26rem] drop-shadow-[0_24px_40px_rgba(0,0,0,0.28)]"
-            />
-            <h2 className="mt-8 max-w-md text-3xl font-bold leading-tight tracking-tight xl:text-4xl">
-              Keuangan terkendali, tabungan terwujud.
+            <h2 className="max-w-md text-4xl font-bold leading-[1.1] tracking-tight xl:text-5xl">
+              Modern Tools for Modern Finance
             </h2>
-            <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-blue-100/85">
+            <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-blue-100/80">
               Pantau seluruh rekening bank, e-wallet, dan target menabungmu dengan desain yang bersih.
             </p>
+
+            {/* Sleek Black Metallic Card Visual */}
+            <div className="animate-float relative mt-10 w-full max-w-[20rem] overflow-hidden rounded-[22px] border border-white/15 bg-gradient-to-br from-[#1f2229] via-[#111318] to-[#08090c] p-6 text-left shadow-[0_28px_60px_-14px_rgba(0,0,0,0.65)]">
+              <div className="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full bg-white/10 blur-2xl" />
+              <div className="flex items-center justify-between">
+                <div className="h-7 w-10 rounded-md border border-white/20 bg-gradient-to-br from-slate-200 via-slate-400 to-slate-500 shadow-inner" />
+                <span className="text-xs font-bold tracking-widest text-white/60">UANG TRACKER</span>
+              </div>
+              <div className="mt-10 flex items-end justify-between">
+                <div>
+                  <p className="text-[10px] uppercase tracking-widest text-white/45">Smart Wallet</p>
+                  <p className="mt-1 font-mono text-sm tracking-widest text-white/85">•••• 9286</p>
+                </div>
+                <span className="text-sm font-black italic tracking-tighter text-white/80">VISA</span>
+              </div>
+            </div>
           </div>
 
           {/* Bottom Bank Strip */}

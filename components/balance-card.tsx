@@ -1,5 +1,5 @@
-import { ArrowDownRight, ArrowUpRight, Eye, EyeOff, Globe } from "lucide-react";
-import { formatCurrency, formatMonth, type CurrencyCode } from "@/lib/store";
+import { ArrowDownRight, ArrowUpRight, Bell, Eye, EyeOff, Globe } from "lucide-react";
+import { formatCurrency, formatMonth, getWalletProvider, type CurrencyCode, type Wallet } from "@/lib/store";
 
 interface Props {
   balance: number;
@@ -10,6 +10,32 @@ interface Props {
   currency: CurrencyCode;
   onTogglePrivate: () => void;
   onCycleCurrency: () => void;
+  wallets?: Wallet[];
+  userInitials?: string;
+  profileAvatar?: string | null;
+  onOpenProfile?: () => void;
+  onOpenWallets?: () => void;
+  hasReminders?: boolean;
+}
+
+function splitBalanceDisplay(formatted: string): { main: string; minor: string } {
+  const dotIdx = formatted.lastIndexOf(".");
+  const commaIdx = formatted.lastIndexOf(",");
+  // If there's a decimal part of 1-2 digits (e.g. $12,680.42 or Rp 12.680,42)
+  const sepIdx = Math.max(dotIdx, commaIdx);
+  if (sepIdx > 0 && formatted.length - sepIdx <= 3) {
+    return {
+      main: formatted.slice(0, sepIdx),
+      minor: formatted.slice(sepIdx),
+    };
+  }
+  return { main: formatted, minor: "" };
+}
+
+function maskLast4(acc?: string): string {
+  const clean = (acc ?? "").replace(/\s+/g, "").trim();
+  if (!clean) return "•••• 9286";
+  return `•••• ${clean.slice(-4)}`;
 }
 
 export function BalanceCard({
@@ -21,71 +47,163 @@ export function BalanceCard({
   currency,
   onTogglePrivate,
   onCycleCurrency,
+  wallets = [],
+  userInitials = "UT",
+  profileAvatar,
+  onOpenProfile,
+  onOpenWallets,
+  hasReminders = false,
 }: Props) {
   const net = income - expense;
   const positive = net >= 0;
+  const pct = income > 0 ? Math.min(999, Math.abs((net / income) * 100)) : 0;
   const mask = (v: number) => (privateMode ? "•••••••" : formatCurrency(v, currency));
+  const formattedBalance = formatCurrency(balance, currency);
+  const { main: balMain, minor: balMinor } = splitBalanceDisplay(formattedBalance);
+
+  const primaryWallet = wallets[0] ?? null;
+  const primaryMeta = primaryWallet ? getWalletProvider(primaryWallet.provider) : null;
+  const networkLabel =
+    primaryMeta?.network === "mastercard"
+      ? "MASTERCARD"
+      : primaryMeta?.network === "gpn"
+        ? "GPN"
+        : primaryMeta?.network === "qris"
+          ? "QRIS"
+          : "VISA";
 
   return (
     <section>
-      <div className="card-blue relative overflow-hidden rounded-3xl p-5 text-white sm:p-6">
-        <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/10 blur-2xl" />
-        <div className="pointer-events-none absolute -bottom-12 -left-10 h-36 w-36 rounded-full bg-sky-300/15 blur-2xl" />
+      <div className="fintech-hero relative overflow-hidden rounded-[32px] px-5 pt-5 text-white sm:px-6 sm:pt-6">
+        {/* Ambient radial glow */}
+        <div className="pointer-events-none absolute -right-14 -top-14 h-44 w-44 rounded-full bg-blue-400/15 blur-3xl" />
+        <div className="pointer-events-none absolute -left-12 bottom-6 h-40 w-40 rounded-full bg-sky-400/20 blur-3xl" />
 
-        <div className="relative flex flex-wrap items-center justify-between gap-2 text-xs text-blue-100/90">
+        {/* Top bar: Avatar + Currency + Eye + Bell */}
+        <div className="relative flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <span className="font-medium">Total Saldo</span>
-            <button
-              type="button"
-              onClick={onTogglePrivate}
-              aria-label={privateMode ? "Tampilkan saldo" : "Sembunyikan saldo"}
-              className="rounded-full bg-white/15 p-1 transition hover:bg-white/25"
-            >
-              {privateMode ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
-            </button>
-          </div>
-          <div className="flex items-center gap-1.5">
+            {onOpenProfile && (
+              <button
+                type="button"
+                onClick={onOpenProfile}
+                aria-label="Profil pengguna"
+                className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/25 bg-white/15 text-xs font-bold text-white shadow-sm transition hover:scale-105 active:scale-95"
+              >
+                {profileAvatar ? (
+                  <img src={profileAvatar} alt="Profil" className="h-full w-full object-cover" />
+                ) : (
+                  userInitials
+                )}
+              </button>
+            )}
             <button
               type="button"
               onClick={onCycleCurrency}
               title="Ganti mata uang tampilan"
-              className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2 py-0.5 text-[11px] font-semibold backdrop-blur-sm transition hover:bg-white/25"
+              className="glass-circle-btn inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[11px] font-semibold transition active:scale-95"
             >
               <Globe className="h-3 w-3" />
               {currency}
             </button>
-            <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-medium backdrop-blur-sm">
+          </div>
+
+          <div className="flex items-center gap-1.5">
+            <span className="glass-pill-badge rounded-full px-2.5 py-1 text-[11px] font-medium text-blue-100/90">
               {formatMonth(month)}
             </span>
+            <button
+              type="button"
+              onClick={onTogglePrivate}
+              aria-label={privateMode ? "Tampilkan saldo" : "Sembunyikan saldo"}
+              className="glass-circle-btn flex h-8 w-8 items-center justify-center rounded-full transition active:scale-95"
+            >
+              {privateMode ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
+            </button>
+            {onOpenWallets && (
+              <button
+                type="button"
+                onClick={onOpenWallets}
+                aria-label="Dompet dan pengingat"
+                className="glass-circle-btn relative flex h-8 w-8 items-center justify-center rounded-full transition active:scale-95"
+              >
+                <Bell className="h-3.5 w-3.5" />
+                {hasReminders && (
+                  <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-rose-400 ring-1 ring-[#052164]" />
+                )}
+              </button>
+            )}
           </div>
         </div>
 
-        <p className="relative mt-2 break-words text-3xl font-bold tracking-tight tabular-nums sm:text-4xl">
-          {mask(balance)}
-        </p>
+        {/* Centered Balance Display */}
+        <div className="relative mt-5 text-center">
+          <p className="text-xs font-medium tracking-wide text-blue-100/75">Total Saldo</p>
+          <p className="mt-1.5 break-words text-[34px] font-bold leading-none tracking-tight tabular-nums sm:text-[40px]">
+            {privateMode ? (
+              <span>•••••••</span>
+            ) : (
+              <>
+                <span>{balMain}</span>
+                {balMinor && <span className="text-white/55">{balMinor}</span>}
+              </>
+            )}
+          </p>
 
-        <div className="relative mt-3 inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-xs font-medium backdrop-blur-sm">
-          {positive ? (
-            <ArrowUpRight className="h-3.5 w-3.5 text-emerald-300" />
-          ) : (
-            <ArrowDownRight className="h-3.5 w-3.5 text-rose-300" />
-          )}
-          <span className="tabular-nums">
-            {positive ? "+" : "−"}
-            {privateMode ? "••••" : formatCurrency(Math.abs(net), currency)}
-          </span>
-          <span className="text-blue-100/80">bulan ini</span>
+          <div className="mt-3 flex justify-center">
+            <div className="glass-pill-badge inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium">
+              {positive ? (
+                <ArrowUpRight className="h-3.5 w-3.5 text-emerald-300" />
+              ) : (
+                <ArrowDownRight className="h-3.5 w-3.5 text-rose-300" />
+              )}
+              <span className="tabular-nums">
+                {income > 0
+                  ? `${pct.toLocaleString("id-ID", { maximumFractionDigits: 2 })}%`
+                  : `${positive ? "+" : "−"}${privateMode ? "••••" : formatCurrency(Math.abs(net), currency)}`}
+              </span>
+              <span className="text-blue-100/75">bulan ini</span>
+            </div>
+          </div>
         </div>
 
-        <div className="relative mt-5 grid grid-cols-2 gap-3 border-t border-white/15 pt-4">
-          <div className="min-w-0">
-            <p className="text-[11px] text-blue-100/75">Pemasukan</p>
-            <p className="mt-0.5 truncate text-sm font-semibold tabular-nums sm:text-base">{mask(income)}</p>
-          </div>
-          <div className="min-w-0 text-right">
-            <p className="text-[11px] text-blue-100/75">Pengeluaran</p>
-            <p className="mt-0.5 truncate text-sm font-semibold tabular-nums sm:text-base">{mask(expense)}</p>
-          </div>
+        {/* Stacked Translucent Glass Cards peeking from bottom */}
+        <div className="relative mt-6">
+          <div className="mx-7 h-2.5 rounded-t-2xl border-t border-white/15 bg-white/[0.08]" />
+          <div className="mx-3.5 h-2.5 rounded-t-2xl border-t border-white/20 bg-white/[0.12]" />
+          <button
+            type="button"
+            onClick={onOpenWallets}
+            className="glass-card-stack block w-full rounded-t-[20px] px-4 pb-4 pt-3.5 text-left transition hover:brightness-110 active:scale-[0.99]"
+          >
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex min-w-0 items-center gap-3">
+                <span className="font-mono text-xs font-semibold tracking-wider text-white/95">
+                  {maskLast4(primaryWallet?.accountNumber)}
+                </span>
+                <span className="truncate text-[11px] font-medium text-blue-100/75">
+                  {primaryWallet ? primaryWallet.name : "Dompet Utama"}
+                </span>
+              </div>
+              <span className="shrink-0 text-xs font-black italic tracking-tighter text-white/90">
+                {networkLabel}
+              </span>
+            </div>
+
+            <div className="mt-3 grid grid-cols-2 gap-3 border-t border-white/15 pt-2.5">
+              <div className="min-w-0">
+                <p className="text-[10px] font-medium text-blue-100/70">Pemasukan</p>
+                <p className="mt-0.5 truncate text-xs font-semibold tabular-nums text-emerald-200 sm:text-sm">
+                  {mask(income)}
+                </p>
+              </div>
+              <div className="min-w-0 text-right">
+                <p className="text-[10px] font-medium text-blue-100/70">Pengeluaran</p>
+                <p className="mt-0.5 truncate text-xs font-semibold tabular-nums text-rose-200 sm:text-sm">
+                  {mask(expense)}
+                </p>
+              </div>
+            </div>
+          </button>
         </div>
       </div>
     </section>

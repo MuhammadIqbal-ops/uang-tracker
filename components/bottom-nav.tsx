@@ -23,27 +23,25 @@ export function BottomNav({ tab, onTab, onAdd }: Props) {
       aria-label="Navigasi utama"
       className="pointer-events-none fixed inset-x-0 bottom-0 z-40 px-4 pb-[max(0.85rem,env(safe-area-inset-bottom))] md:hidden"
     >
-      <div className="liquid-glass pointer-events-auto mx-auto flex max-w-md items-center justify-between gap-1 rounded-full p-1.5">
+      <div className="liquid-glass pointer-events-auto mx-auto flex max-w-[340px] items-center justify-between gap-1 rounded-full p-1.5">
         {items.slice(0, 2).map((it) => (
           <NavButton key={it.id} active={tab === it.id} label={it.label} onClick={() => onTab(it.id)}>
-            <it.icon className="h-[18px] w-[18px]" strokeWidth={tab === it.id ? 2.3 : 1.9} />
-            <span className="text-[10px] font-semibold leading-none">{it.label}</span>
+            <it.icon className="h-[18px] w-[18px]" strokeWidth={tab === it.id ? 2.2 : 1.8} />
           </NavButton>
         ))}
 
-        {/* Centered Liquid Glass Add Button */}
+        {/* Centered Add Button */}
         <button
           onClick={onAdd}
           aria-label="Tambah transaksi"
-          className="mx-1 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#007AFF] text-white shadow-[0_6px_18px_-3px_rgba(0,122,255,0.5),inset_0_1px_1px_rgba(255,255,255,0.45)] ring-1 ring-white/50 transition hover:brightness-110 active:scale-95"
+          className="mx-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#062870] text-white shadow-[0_6px_18px_-3px_rgba(6,40,112,0.55)] ring-1 ring-white/40 transition hover:brightness-110 active:scale-95"
         >
-          <Plus className="h-6 w-6" strokeWidth={2.5} />
+          <Plus className="h-5 w-5" strokeWidth={2.5} />
         </button>
 
         {items.slice(2).map((it) => (
           <NavButton key={it.id} active={tab === it.id} label={it.label} onClick={() => onTab(it.id)}>
-            <it.icon className="h-[18px] w-[18px]" strokeWidth={tab === it.id ? 2.3 : 1.9} />
-            <span className="text-[10px] font-semibold leading-none">{it.label}</span>
+            <it.icon className="h-[18px] w-[18px]" strokeWidth={tab === it.id ? 2.2 : 1.8} />
           </NavButton>
         ))}
       </div>
@@ -66,11 +64,12 @@ function NavButton({
     <button
       onClick={onClick}
       aria-label={label}
+      title={label}
       aria-current={active ? "page" : undefined}
-      className={`flex flex-1 flex-col items-center justify-center gap-1 rounded-full py-2 transition-all ${
+      className={`flex h-11 flex-1 items-center justify-center rounded-full transition-all active:scale-95 ${
         active
-          ? "bg-white/90 text-[#007AFF] shadow-[0_2px_8px_rgba(0,0,0,0.08)]"
-          : "text-[#3a3a3c]/75 hover:text-[#1c1c1e]"
+          ? "bg-[#111318] text-white shadow-[0_4px_14px_rgba(17,19,24,0.3)] dark:bg-white dark:text-[#111318]"
+          : "text-[#636366] hover:text-[#1c1c1e] dark:text-[#aeaeb2] dark:hover:text-white"
       }`}
     >
       {children}

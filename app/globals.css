@@ -55,6 +55,43 @@ body {
   box-shadow: 0 24px 42px -14px rgba(0, 122, 255, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.32);
 }
 
+/* Deep royal-navy fintech hero gradient ala modern banking UI */
+.fintech-hero {
+  background:
+    radial-gradient(110% 75% at 50% 82%, rgba(28, 108, 242, 0.72) 0%, rgba(12, 62, 168, 0.35) 42%, transparent 75%),
+    linear-gradient(175deg, #03123d 0%, #052164 52%, #07338c 100%);
+  box-shadow: 0 24px 48px -18px rgba(3, 18, 61, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.glass-circle-btn {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #ffffff;
+}
+
+.glass-circle-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.glass-pill-badge {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.glass-card-stack {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.07) 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
+  border-right: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 -8px 24px -8px rgba(2, 10, 38, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
 /* iOS Dark Appearance */
 html.dark {
   color-scheme: dark;
