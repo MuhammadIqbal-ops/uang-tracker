@@ -55,12 +55,12 @@ body {
   box-shadow: 0 24px 42px -14px rgba(0, 122, 255, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.32);
 }
 
-/* Deep royal-navy fintech hero gradient ala modern banking UI */
+/* Deep royal-navy fintech hero gradient (#071A47 -> #1D4ED8) */
 .fintech-hero {
   background:
-    radial-gradient(110% 75% at 50% 82%, rgba(28, 108, 242, 0.72) 0%, rgba(12, 62, 168, 0.35) 42%, transparent 75%),
-    linear-gradient(175deg, #03123d 0%, #052164 52%, #07338c 100%);
-  box-shadow: 0 24px 48px -18px rgba(3, 18, 61, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    radial-gradient(95% 70% at 50% 42%, rgba(96, 165, 250, 0.34) 0%, rgba(29, 78, 216, 0.45) 45%, transparent 78%),
+    linear-gradient(170deg, #071A47 0%, #103496 48%, #1D4ED8 100%);
+  box-shadow: 0 24px 48px -18px rgba(7, 26, 71, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
 .glass-circle-btn {

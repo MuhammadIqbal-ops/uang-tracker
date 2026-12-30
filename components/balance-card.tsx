@@ -137,14 +137,16 @@ export function BalanceCard({
 
         {/* Centered Balance Display */}
         <div className="relative mt-5 text-center">
-          <p className="text-xs font-medium tracking-wide text-blue-100/75">Total Saldo</p>
-          <p className="mt-1.5 break-words text-[34px] font-bold leading-none tracking-tight tabular-nums sm:text-[40px]">
+          <p className="text-xs font-medium tracking-wide text-blue-100/80">Total saldo</p>
+          <p className="mt-1.5 break-words text-[34px] font-bold leading-none tracking-tight tabular-nums sm:text-[42px]">
             {privateMode ? (
               <span>•••••••</span>
             ) : (
               <>
                 <span>{balMain}</span>
-                {balMinor && <span className="text-white/55">{balMinor}</span>}
+                {balMinor && (
+                  <span className="text-[20px] font-semibold text-white/55 sm:text-[24px]">{balMinor}</span>
+                )}
               </>
             )}
           </p>
@@ -152,7 +154,7 @@ export function BalanceCard({
           <div className="mt-3 flex justify-center">
             <div className="glass-pill-badge inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium">
               {positive ? (
-                <ArrowUpRight className="h-3.5 w-3.5 text-emerald-300" />
+                <ArrowUpRight className="h-3.5 w-3.5 text-sky-300" />
               ) : (
                 <ArrowDownRight className="h-3.5 w-3.5 text-rose-300" />
               )}
@@ -181,24 +183,30 @@ export function BalanceCard({
                   {maskLast4(primaryWallet?.accountNumber)}
                 </span>
                 <span className="truncate text-[11px] font-medium text-blue-100/75">
-                  {primaryWallet ? primaryWallet.name : "Dompet Utama"}
+                  {primaryWallet ? primaryWallet.name : networkLabel}
                 </span>
               </div>
-              <span className="shrink-0 text-xs font-black italic tracking-tighter text-white/90">
-                {networkLabel}
+              {/* Minimalist metallic card chip */}
+              <span
+                aria-hidden="true"
+                className="relative inline-flex h-5 w-7 shrink-0 items-center justify-center overflow-hidden rounded-[5px] border border-white/30 bg-white/20 backdrop-blur-sm"
+              >
+                <span className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-white/30" />
+                <span className="absolute inset-y-0 left-1/3 w-px bg-white/30" />
+                <span className="absolute inset-y-0 right-1/3 w-px bg-white/30" />
               </span>
             </div>
 
             <div className="mt-3 grid grid-cols-2 gap-3 border-t border-white/15 pt-2.5">
               <div className="min-w-0">
                 <p className="text-[10px] font-medium text-blue-100/70">Pemasukan</p>
-                <p className="mt-0.5 truncate text-xs font-semibold tabular-nums text-emerald-200 sm:text-sm">
+                <p className="mt-0.5 truncate text-xs font-semibold tabular-nums text-white sm:text-sm">
                   {mask(income)}
                 </p>
               </div>
               <div className="min-w-0 text-right">
                 <p className="text-[10px] font-medium text-blue-100/70">Pengeluaran</p>
-                <p className="mt-0.5 truncate text-xs font-semibold tabular-nums text-rose-200 sm:text-sm">
+                <p className="mt-0.5 truncate text-xs font-semibold tabular-nums text-white/90 sm:text-sm">
                   {mask(expense)}
                 </p>
               </div>

@@ -86,20 +86,28 @@ export function ExpenseBubbles({ items, total, month, onBack, onViewAll }: Props
                 className="group absolute flex flex-col items-center justify-center rounded-full border border-white/15 backdrop-blur-md transition-all duration-300 hover:scale-105"
                 title={`${c.category}: ${formatIDR(c.total)}`}
               >
-                {/* Specular crescent rim */}
+                {/* Proportional white progress arc */}
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 100 100"
-                  className="pointer-events-none absolute inset-0 h-full w-full -rotate-[135deg]"
+                  className="pointer-events-none absolute inset-0 h-full w-full -rotate-90"
                 >
                   <circle
                     cx="50"
                     cy="50"
-                    r="48.5"
+                    r="47.5"
                     fill="none"
-                    stroke="rgba(255,255,255,0.72)"
-                    strokeWidth="1.8"
-                    strokeDasharray="78 240"
+                    stroke="rgba(255,255,255,0.12)"
+                    strokeWidth="2"
+                  />
+                  <circle
+                    cx="50"
+                    cy="50"
+                    r="47.5"
+                    fill="none"
+                    stroke="rgba(255,255,255,0.85)"
+                    strokeWidth="2.4"
+                    strokeDasharray={`${Math.max(24, (Math.min(100, pct) / 100) * 298.45)} 298.45`}
                     strokeLinecap="round"
                   />
                 </svg>
