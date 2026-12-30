@@ -88,7 +88,6 @@ export function AuthForm({ mode }: { mode: Mode }) {
   const touchStartX = useRef<number | null>(null);
 
   const isRegister = mode === "register";
-  const currentSlide = ONBOARDING_SLIDES[slideIdx];
 
   useEffect(() => {
     const id = window.setInterval(() => {
@@ -162,30 +161,42 @@ export function AuthForm({ mode }: { mode: Mode }) {
             <span className="text-[17px] font-semibold tracking-tight">Uang Tracker</span>
           </div>
 
-          {/* Center: Interactive 3-Slide Showcase */}
-          <div key={slideIdx} className="animate-fade-up relative my-auto flex flex-col items-center text-center">
-            <h2 className="max-w-sm text-4xl font-bold leading-[1.12] tracking-tight xl:text-[2.75rem]">
-              {currentSlide.titleLines[0]}
-              <br />
-              {currentSlide.titleLines[1]}
-              <br />
-              {currentSlide.titleLines[2]}
-            </h2>
-            <p className="mt-3 max-w-xs text-sm text-blue-100/80">{currentSlide.subtitle}</p>
-            <div className="mt-5 w-full">
-              <SlideVisual visual={currentSlide.visual} />
+          {/* Center: Interactive 3-Slide Horizontal Track */}
+          <div className="relative my-auto w-full overflow-hidden">
+            <div
+              style={{ transform: `translateX(-${slideIdx * 100}%)` }}
+              className="flex transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            >
+              {ONBOARDING_SLIDES.map((s) => (
+                <div key={s.visual} className="flex w-full shrink-0 flex-col items-center px-2 text-center">
+                  <h2 className="max-w-sm text-4xl font-bold leading-[1.12] tracking-tight xl:text-[2.75rem]">
+                    {s.titleLines[0]}
+                    <br />
+                    {s.titleLines[1]}
+                    <br />
+                    {s.titleLines[2]}
+                  </h2>
+                  <p className="mt-3 max-w-xs text-sm text-blue-100/80">{s.subtitle}</p>
+                  <div className="mt-5 w-full">
+                    <SlideVisual visual={s.visual} />
+                  </div>
+                </div>
+              ))}
             </div>
-            <div className="mt-4 flex items-center gap-2">
+
+            <div className="mt-5 flex items-center justify-center gap-2">
               {ONBOARDING_SLIDES.map((s, i) => (
                 <button
                   key={s.visual}
                   type="button"
                   aria-label={`Slide ${i + 1}`}
                   onClick={() => setSlideIdx(i)}
-                  className={`h-1.5 rounded-full transition-all ${
-                    i === slideIdx ? "w-6 bg-white" : "w-1.5 bg-white/35 hover:bg-white/60"
+                  className={`relative h-1.5 overflow-hidden rounded-full transition-all ${
+                    i === slideIdx ? "w-8 bg-white/30" : "w-1.5 bg-white/35 hover:bg-white/60"
                   }`}
-                />
+                >
+                  {i === slideIdx && <span key={slideIdx} className="animate-dot-progress absolute inset-0 rounded-full bg-white" />}
+                </button>
               ))}
             </div>
           </div>
@@ -210,24 +221,33 @@ export function AuthForm({ mode }: { mode: Mode }) {
           <div
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
-            className="relative flex min-h-dvh flex-col items-center justify-between overflow-hidden px-6 pb-8 pt-10 text-center text-white sm:pb-10 sm:pt-14 lg:hidden"
+            className="relative flex min-h-dvh flex-col items-center justify-between overflow-hidden pb-8 pt-10 text-center text-white sm:pb-10 sm:pt-14 lg:hidden"
           >
             <div className="animate-orb pointer-events-none absolute -right-16 top-16 h-60 w-60 rounded-full bg-sky-400/20 blur-3xl" />
             <div className="animate-orb pointer-events-none absolute -left-16 bottom-24 h-60 w-60 rounded-full bg-blue-400/20 blur-3xl" style={{ animationDelay: "2.5s" }} />
 
-            <div key={slideIdx} className="animate-fade-up relative flex flex-1 flex-col items-center justify-center gap-4">
-              <h2 className="text-[clamp(1.65rem,7vw,2.15rem)] font-bold leading-[1.12] tracking-tight">
-                {currentSlide.titleLines[0]}
-                <br />
-                {currentSlide.titleLines[1]}
-                <br />
-                {currentSlide.titleLines[2]}
-              </h2>
-              <p className="max-w-[18rem] text-xs text-blue-100/80">{currentSlide.subtitle}</p>
-              <SlideVisual visual={currentSlide.visual} />
+            <div className="relative flex w-full flex-1 items-center overflow-hidden">
+              <div
+                style={{ transform: `translateX(-${slideIdx * 100}%)` }}
+                className="flex w-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              >
+                {ONBOARDING_SLIDES.map((s) => (
+                  <div key={s.visual} className="flex w-full shrink-0 flex-col items-center justify-center gap-4 px-6">
+                    <h2 className="text-[clamp(1.65rem,7vw,2.15rem)] font-bold leading-[1.12] tracking-tight">
+                      {s.titleLines[0]}
+                      <br />
+                      {s.titleLines[1]}
+                      <br />
+                      {s.titleLines[2]}
+                    </h2>
+                    <p className="max-w-[18rem] text-xs text-blue-100/80">{s.subtitle}</p>
+                    <SlideVisual visual={s.visual} />
+                  </div>
+                ))}
+              </div>
             </div>
 
-            <div className="relative flex w-full max-w-[20rem] flex-col items-center gap-4 pt-4">
+            <div className="relative flex w-full max-w-[20rem] flex-col items-center gap-4 px-6 pt-4">
               <div className="flex items-center gap-2">
                 {ONBOARDING_SLIDES.map((s, i) => (
                   <button
@@ -235,10 +255,12 @@ export function AuthForm({ mode }: { mode: Mode }) {
                     type="button"
                     aria-label={`Slide ${i + 1}`}
                     onClick={() => setSlideIdx(i)}
-                    className={`h-1.5 rounded-full transition-all ${
-                      i === slideIdx ? "w-6 bg-white" : "w-1.5 bg-white/35 hover:bg-white/60"
+                    className={`relative h-1.5 overflow-hidden rounded-full transition-all ${
+                      i === slideIdx ? "w-8 bg-white/30" : "w-1.5 bg-white/35 hover:bg-white/60"
                     }`}
-                  />
+                  >
+                    {i === slideIdx && <span key={slideIdx} className="animate-dot-progress absolute inset-0 rounded-full bg-white" />}
+                  </button>
                 ))}
               </div>
 

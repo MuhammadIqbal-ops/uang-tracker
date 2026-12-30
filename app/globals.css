@@ -437,6 +437,20 @@ a {
   animation: sheenSweep 0.85s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+@keyframes dotProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-dot-progress {
+  transform-origin: left center;
+  animation: dotProgress 4.5s linear forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-fade-up,
   .animate-sheet-up,
@@ -449,6 +463,7 @@ a {
   .animate-bubble,
   .animate-card-rise,
   .animate-arc-draw,
+  .animate-dot-progress,
   .stagger-children > * {
     animation: none !important;
   }
