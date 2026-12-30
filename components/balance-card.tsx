@@ -138,14 +138,14 @@ export function BalanceCard({
         {/* Centered Balance Display */}
         <div className="animate-fade-up relative mt-5 text-center">
           <p className="text-xs font-medium tracking-wide text-blue-100/80">Total saldo</p>
-          <p className="mt-1.5 break-words text-[34px] font-bold leading-none tracking-tight tabular-nums sm:text-[42px]">
+          <p className="mt-1.5 break-words text-[clamp(1.75rem,8vw,2.625rem)] font-bold leading-none tracking-tight tabular-nums">
             {privateMode ? (
               <span>•••••••</span>
             ) : (
               <>
                 <span>{balMain}</span>
                 {balMinor && (
-                  <span className="text-[20px] font-semibold text-white/55 sm:text-[24px]">{balMinor}</span>
+                  <span className="text-[clamp(1.05rem,4.5vw,1.5rem)] font-semibold text-white/55">{balMinor}</span>
                 )}
               </>
             )}

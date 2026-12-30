@@ -57,13 +57,14 @@ export function ExpenseBubbles({ items, total, month, onBack, onViewAll }: Props
         </div>
 
         {/* Organic Bubble Cluster */}
-        <div className="relative mx-auto mt-2 h-[310px] w-full max-w-[340px] select-none">
+        <div className="relative mx-auto mt-2 h-[clamp(250px,74vw,320px)] w-full max-w-[340px] select-none">
           {items.slice(0, 6).map((c, idx) => {
             const pct = total ? (c.total / total) * 100 : 0;
             const slot = BUBBLE_SLOTS[idx % BUBBLE_SLOTS.length];
             const isSelected = selected === c.category;
-            // Scale slightly by rank/percentage while keeping cluster balanced
-            const size = Math.max(74, Math.min(136, slot.baseSize - (items.length <= 2 ? 0 : 0)));
+            const size = Math.max(74, Math.min(136, slot.baseSize));
+            const minSize = Math.round(size * 0.72);
+            const vwSize = ((size / 360) * 100).toFixed(1);
 
             return (
               <button
@@ -71,8 +72,8 @@ export function ExpenseBubbles({ items, total, month, onBack, onViewAll }: Props
                 type="button"
                 onClick={() => setSelected(isSelected ? null : c.category)}
                 style={{
-                  width: `${size}px`,
-                  height: `${size}px`,
+                  width: `clamp(${minSize}px, ${vwSize}vw, ${size}px)`,
+                  height: `clamp(${minSize}px, ${vwSize}vw, ${size}px)`,
                   left: `${slot.x}%`,
                   top: `${slot.y}%`,
                   animationDelay: `${idx * 0.55}s`,

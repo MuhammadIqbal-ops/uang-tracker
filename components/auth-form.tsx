@@ -3,12 +3,76 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type TouchEvent } from "react";
 import { signIn } from "next-auth/react";
 import { ArrowRight, Eye, EyeOff, Loader2, Lock } from "lucide-react";
 import { BankLogo } from "@/components/bank-logo";
 
 type Mode = "login" | "register";
+
+const ONBOARDING_SLIDES = [
+  {
+    titleLines: ["Modern Tools", "for Modern", "Finance"],
+    subtitle: "Kelola kartu rekening, e-wallet, dan arus kas dalam satu genggaman.",
+    visual: "illustration" as const,
+  },
+  {
+    titleLines: ["Pantau", "Pengeluaran", "Secara Visual"],
+    subtitle: "Gelembung kategori interaktif membantu melihat pos belanja terbesar.",
+    visual: "bubbles" as const,
+  },
+  {
+    titleLines: ["Saldo &", "Tabungan", "Terkendali"],
+    subtitle: "Catat pemasukan, transfer antar dompet, dan target menabung otomatis.",
+    visual: "cards" as const,
+  },
+];
+
+function SlideVisual({ visual }: { visual: "illustration" | "bubbles" | "cards" }) {
+  if (visual === "illustration") {
+    return (
+      <img
+        src="/login-illustration.svg"
+        alt="Modern Tools for Modern Finance"
+        className="animate-float mx-auto max-h-[32dvh] w-full max-w-[18rem] object-contain sm:max-w-[19.5rem]"
+      />
+    );
+  }
+  if (visual === "bubbles") {
+    return (
+      <div className="animate-float relative mx-auto flex h-[14.5rem] w-[16rem] items-center justify-center sm:h-[16.5rem] sm:w-[18rem]">
+        <div className="glass-card-stack absolute left-2 top-3 flex h-24 w-24 flex-col items-center justify-center rounded-full text-white">
+          <span className="text-[10px] text-blue-100/80">Belanja</span>
+          <span className="text-sm font-bold">34%</span>
+        </div>
+        <div className="glass-card-stack absolute right-2 top-7 flex h-28 w-28 flex-col items-center justify-center rounded-full border border-white/30 text-white">
+          <span className="text-[11px] text-blue-100/80">Makanan</span>
+          <span className="text-base font-bold">28%</span>
+        </div>
+        <div className="glass-card-stack absolute bottom-3 left-14 flex h-20 w-20 flex-col items-center justify-center rounded-full text-white">
+          <span className="text-[10px] text-blue-100/80">Transport</span>
+          <span className="text-xs font-bold">16%</span>
+        </div>
+      </div>
+    );
+  }
+  return (
+    <div className="animate-float relative mx-auto flex h-[14.5rem] w-full max-w-[18rem] flex-col items-center justify-center sm:h-[16.5rem]">
+      <div className="mx-auto h-3 w-[72%] rounded-t-2xl border-t border-white/15 bg-white/10" />
+      <div className="mx-auto h-3 w-[84%] rounded-t-2xl border-t border-white/25 bg-white/15" />
+      <div className="glass-card-stack w-full rounded-[22px] p-5 text-left text-white shadow-2xl">
+        <p className="text-[11px] text-blue-100/75">Total saldo</p>
+        <p className="mt-1 text-2xl font-bold tracking-tight tabular-nums">
+          Rp 42.850.000<span className="text-base text-white/55">,50</span>
+        </p>
+        <div className="mt-4 flex items-center justify-between border-t border-white/15 pt-3 text-xs">
+          <span className="font-mono text-white/85">•••• 8824</span>
+          <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] font-semibold">Smart Wallet</span>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 /** Halaman Login & Daftar Full-Screen bertema Royal Blue Fintech. */
 export function AuthForm({ mode }: { mode: Mode }) {
@@ -20,8 +84,35 @@ export function AuthForm({ mode }: { mode: Mode }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [showMobileForm, setShowMobileForm] = useState(mode === "register");
+  const [slideIdx, setSlideIdx] = useState(0);
+  const touchStartX = useRef<number | null>(null);
 
   const isRegister = mode === "register";
+  const currentSlide = ONBOARDING_SLIDES[slideIdx];
+
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      setSlideIdx((prev) => (prev + 1) % ONBOARDING_SLIDES.length);
+    }, 4500);
+    return () => window.clearInterval(id);
+  }, []);
+
+  function handleTouchStart(e: TouchEvent) {
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+  }
+
+  function handleTouchEnd(e: TouchEvent) {
+    if (touchStartX.current === null) return;
+    const diff = (e.changedTouches[0]?.clientX ?? touchStartX.current) - touchStartX.current;
+    if (Math.abs(diff) > 40) {
+      setSlideIdx((prev) =>
+        diff < 0
+          ? (prev + 1) % ONBOARDING_SLIDES.length
+          : (prev - 1 + ONBOARDING_SLIDES.length) % ONBOARDING_SLIDES.length
+      );
+    }
+    touchStartX.current = null;
+  }
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -54,8 +145,12 @@ export function AuthForm({ mode }: { mode: Mode }) {
   return (
     <div className="fintech-hero fixed inset-0 z-50 overflow-y-auto lg:bg-white lg:bg-none">
       <div className="flex min-h-dvh flex-col lg:grid lg:grid-cols-2">
-        {/* Desktop Left: Clean Full-Height Royal Blue Showcase */}
-        <div className="animate-slide-left fintech-hero relative hidden flex-col justify-between overflow-hidden p-12 text-white xl:p-16 lg:flex">
+        {/* Desktop Left: Clean Full-Height Royal Blue Showcase Slider */}
+        <div
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+          className="animate-slide-left fintech-hero relative hidden flex-col justify-between overflow-hidden p-10 text-white xl:p-16 lg:flex"
+        >
           <div className="animate-orb pointer-events-none absolute -left-24 -top-24 h-96 w-96 rounded-full bg-sky-400/20 blur-[100px]" />
           <div className="animate-orb pointer-events-none absolute -bottom-24 -right-24 h-96 w-96 rounded-full bg-blue-400/25 blur-[100px]" style={{ animationDelay: "3s" }} />
 
@@ -67,20 +162,32 @@ export function AuthForm({ mode }: { mode: Mode }) {
             <span className="text-[17px] font-semibold tracking-tight">Uang Tracker</span>
           </div>
 
-          {/* Center: Clean 3-line Headline + Illustration */}
-          <div className="relative my-auto flex flex-col items-center text-center">
-            <h2 className="animate-fade-up max-w-sm text-4xl font-bold leading-[1.12] tracking-tight xl:text-[2.75rem]">
-              Modern Tools
+          {/* Center: Interactive 3-Slide Showcase */}
+          <div key={slideIdx} className="animate-fade-up relative my-auto flex flex-col items-center text-center">
+            <h2 className="max-w-sm text-4xl font-bold leading-[1.12] tracking-tight xl:text-[2.75rem]">
+              {currentSlide.titleLines[0]}
               <br />
-              for Modern
+              {currentSlide.titleLines[1]}
               <br />
-              Finance
+              {currentSlide.titleLines[2]}
             </h2>
-            <img
-              src="/login-illustration.svg"
-              alt="Modern Tools for Modern Finance"
-              className="animate-float mt-6 w-full max-w-[19rem]"
-            />
+            <p className="mt-3 max-w-xs text-sm text-blue-100/80">{currentSlide.subtitle}</p>
+            <div className="mt-5 w-full">
+              <SlideVisual visual={currentSlide.visual} />
+            </div>
+            <div className="mt-4 flex items-center gap-2">
+              {ONBOARDING_SLIDES.map((s, i) => (
+                <button
+                  key={s.visual}
+                  type="button"
+                  aria-label={`Slide ${i + 1}`}
+                  onClick={() => setSlideIdx(i)}
+                  className={`h-1.5 rounded-full transition-all ${
+                    i === slideIdx ? "w-6 bg-white" : "w-1.5 bg-white/35 hover:bg-white/60"
+                  }`}
+                />
+              ))}
+            </div>
           </div>
 
           {/* Bottom Bank Strip */}
@@ -98,38 +205,48 @@ export function AuthForm({ mode }: { mode: Mode }) {
           </div>
         </div>
 
-        {/* Mobile Full-Screen Onboarding (Screen 2 exact layout) */}
+        {/* Mobile Full-Screen Onboarding Slider */}
         {!showMobileForm && (
-          <div className="relative flex min-h-dvh flex-col items-center justify-between overflow-hidden px-6 pb-10 pt-14 text-center text-white lg:hidden">
+          <div
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+            className="relative flex min-h-dvh flex-col items-center justify-between overflow-hidden px-6 pb-8 pt-10 text-center text-white sm:pb-10 sm:pt-14 lg:hidden"
+          >
             <div className="animate-orb pointer-events-none absolute -right-16 top-16 h-60 w-60 rounded-full bg-sky-400/20 blur-3xl" />
             <div className="animate-orb pointer-events-none absolute -left-16 bottom-24 h-60 w-60 rounded-full bg-blue-400/20 blur-3xl" style={{ animationDelay: "2.5s" }} />
 
-            <h2 className="animate-fade-up relative text-[2rem] font-bold leading-[1.12] tracking-tight">
-              Modern Tools
-              <br />
-              for Modern
-              <br />
-              Finance
-            </h2>
+            <div key={slideIdx} className="animate-fade-up relative flex flex-1 flex-col items-center justify-center gap-4">
+              <h2 className="text-[clamp(1.65rem,7vw,2.15rem)] font-bold leading-[1.12] tracking-tight">
+                {currentSlide.titleLines[0]}
+                <br />
+                {currentSlide.titleLines[1]}
+                <br />
+                {currentSlide.titleLines[2]}
+              </h2>
+              <p className="max-w-[18rem] text-xs text-blue-100/80">{currentSlide.subtitle}</p>
+              <SlideVisual visual={currentSlide.visual} />
+            </div>
 
-            <img
-              src="/login-illustration.svg"
-              alt="Modern Tools for Modern Finance"
-              className="animate-float relative my-auto w-full max-w-[19.5rem]"
-            />
-
-            <div className="animate-fade-up relative flex w-full max-w-[20rem] flex-col items-center gap-5" style={{ animationDelay: "0.12s" }}>
-              <div className="flex items-center gap-1.5">
-                <span className="h-1.5 w-4 rounded-full bg-white" />
-                <span className="h-1.5 w-1.5 rounded-full bg-white/35" />
-                <span className="h-1.5 w-1.5 rounded-full bg-white/35" />
+            <div className="relative flex w-full max-w-[20rem] flex-col items-center gap-4 pt-4">
+              <div className="flex items-center gap-2">
+                {ONBOARDING_SLIDES.map((s, i) => (
+                  <button
+                    key={s.visual}
+                    type="button"
+                    aria-label={`Slide ${i + 1}`}
+                    onClick={() => setSlideIdx(i)}
+                    className={`h-1.5 rounded-full transition-all ${
+                      i === slideIdx ? "w-6 bg-white" : "w-1.5 bg-white/35 hover:bg-white/60"
+                    }`}
+                  />
+                ))}
               </div>
 
               <div className="flex w-full items-center gap-3">
                 <button
                   type="button"
                   onClick={() => setShowMobileForm(true)}
-                  className="flex-1 rounded-full bg-white py-4 text-sm font-semibold text-[#071A47] shadow-xl transition hover:bg-blue-50 active:scale-[0.98]"
+                  className="flex-1 rounded-full bg-white py-3.5 text-sm font-semibold text-[#071A47] shadow-xl transition hover:bg-blue-50 active:scale-[0.98]"
                 >
                   Masuk Sekarang
                 </button>
@@ -137,7 +254,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
                   type="button"
                   aria-label="Lanjut ke halaman masuk"
                   onClick={() => setShowMobileForm(true)}
-                  className="group flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full bg-white text-[#071A47] shadow-xl transition hover:bg-blue-50 active:scale-95"
+                  className="group flex h-[48px] w-[48px] shrink-0 items-center justify-center rounded-full bg-white text-[#071A47] shadow-xl transition hover:bg-blue-50 active:scale-95"
                 >
                   <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5" />
                 </button>
