@@ -1,109 +1,92 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 320" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 340" fill="none">
   <defs>
-    <radialGradient id="bgGlow" cx="50%" cy="52%" r="48%">
-      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.35" />
+    <radialGradient id="centerGlow" cx="50%" cy="54%" r="46%">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.45" />
       <stop offset="100%" stop-color="#071A47" stop-opacity="0" />
     </radialGradient>
-    <linearGradient id="blackCard" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#222733" />
-      <stop offset="55%" stop-color="#11141B" />
-      <stop offset="100%" stop-color="#07090D" />
+    <linearGradient id="cardBase" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#1E222D" />
+      <stop offset="50%" stop-color="#11141C" />
+      <stop offset="100%" stop-color="#080A0F" />
     </linearGradient>
-    <linearGradient id="cardGloss" x1="0%" y1="0%" x2="100%" y2="60%">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.14" />
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    <linearGradient id="cardSheen" x1="0%" y1="0%" x2="80%" y2="80%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.13" />
+      <stop offset="48%" stop-color="#FFFFFF" stop-opacity="0.04" />
+      <stop offset="52%" stop-color="#FFFFFF" stop-opacity="0" />
     </linearGradient>
-    <filter id="cardShadow" x="-15%" y="-15%" width="135%" height="140%">
-      <feDropShadow dx="0" dy="18" stdDeviation="14" flood-color="#020817" flood-opacity="0.6" />
+    <filter id="drop" x="-15%" y="-15%" width="135%" height="145%">
+      <feDropShadow dx="0" dy="18" stdDeviation="14" flood-color="#020817" flood-opacity="0.58" />
     </filter>
   </defs>
 
-  <!-- Ambient glow -->
-  <circle cx="180" cy="170" r="145" fill="url(#bgGlow)" />
+  <!-- Soft blue radial glow -->
+  <circle cx="180" cy="180" r="150" fill="url(#centerGlow)" />
 
-  <!-- Subtle geometric rounded squares in background -->
-  <rect x="64" y="96" width="84" height="84" rx="20" stroke="#60A5FA" stroke-opacity="0.24" stroke-width="1.4" />
-  <rect x="218" y="88" width="90" height="90" rx="22" stroke="#60A5FA" stroke-opacity="0.2" stroke-width="1.4" />
-  <rect x="136" y="42" width="64" height="64" rx="16" stroke="#93C5FD" stroke-opacity="0.14" stroke-width="1.2" />
+  <!-- Subtle rounded-square wireframe outlines behind person -->
+  <rect x="44" y="108" width="94" height="94" rx="22" stroke="#93C5FD" stroke-opacity="0.22" stroke-width="1.3" />
+  <rect x="220" y="96" width="98" height="98" rx="24" stroke="#93C5FD" stroke-opacity="0.22" stroke-width="1.3" />
 
-  <!-- Person silhouette (upper body) -->
-  <!-- Torso / T-shirt -->
-  <path
-    d="M124 146 C124 126, 146 116, 180 116 C214 116, 236 126, 236 146 L246 284 L114 284 Z"
-    fill="#F8FAFC"
-    stroke="#0B1120"
-    stroke-width="2.5"
-    stroke-linejoin="round"
-  />
-  <!-- Subtle sleeve creases -->
-  <path d="M142 152 L140 176" stroke="#0B1120" stroke-width="2" stroke-linecap="round" />
-  <path d="M218 152 L220 174" stroke="#0B1120" stroke-width="2" stroke-linecap="round" />
-
+  <!-- Person: Clean flat white silhouette with dark hair (no heavy outer stroke) -->
   <!-- Neck -->
-  <path
-    d="M168 100 L168 122 C168 128, 192 128, 192 122 L192 100 Z"
-    fill="#F8FAFC"
-    stroke="#0B1120"
-    stroke-width="2.5"
-  />
+  <rect x="169" y="88" width="22" height="28" rx="8" fill="#FFFFFF" />
 
-  <!-- Head & Hair -->
+  <!-- Face / Head -->
   <path
-    d="M162 72 C162 56, 198 56, 198 76 C198 94, 191 106, 179 106 C168 106, 162 94, 162 72 Z"
-    fill="#F8FAFC"
-    stroke="#0B1120"
-    stroke-width="2.5"
+    d="M163 62 C163 45, 197 45, 197 65 C197 82, 190 94, 179 94 C169 94, 163 82, 163 62 Z"
+    fill="#FFFFFF"
   />
-  <!-- Styled dark hair -->
+  <!-- Solid dark hair swoop -->
   <path
-    d="M160 76 C158 58, 170 46, 186 48 C198 49, 206 58, 203 72 C201 66, 194 64, 184 65 C174 66, 168 72, 166 80 C163 80, 161 78, 160 76 Z"
-    fill="#0B1120"
+    d="M161 66 C158 46, 172 34, 189 37 C202 39, 208 50, 203 65 C200 57, 192 54, 182 56 C172 58, 168 65, 167 73 C164 73, 162 70, 161 66 Z"
+    fill="#090D16"
   />
   <!-- Ear -->
-  <circle cx="163" cy="82" r="4" fill="#F8FAFC" stroke="#0B1120" stroke-width="2" />
+  <circle cx="163" cy="70" r="4.2" fill="#FFFFFF" />
+
+  <!-- White T-shirt / Torso -->
+  <path
+    d="M120 138 C120 118, 144 108, 180 108 C216 108, 240 118, 240 138 L248 278 L112 278 Z"
+    fill="#FFFFFF"
+  />
+  <!-- Minimal inner sleeve lines -->
+  <path d="M138 144 L134 176" stroke="#CBD5E1" stroke-width="1.6" stroke-linecap="round" />
+  <path d="M222 144 L226 176" stroke="#CBD5E1" stroke-width="1.6" stroke-linecap="round" />
 
   <!-- Large tilted matte black card -->
-  <g transform="translate(180 198) rotate(-13)" filter="url(#cardShadow)">
-    <rect x="-106" y="-66" width="212" height="132" rx="18" fill="url(#blackCard)" stroke="#334155" stroke-opacity="0.7" stroke-width="1.5" />
-    <rect x="-105" y="-65" width="210" height="72" rx="17" fill="url(#cardGloss)" />
+  <g transform="translate(182 198) rotate(-13)" filter="url(#drop)">
+    <rect x="-112" y="-70" width="224" height="140" rx="20" fill="url(#cardBase)" stroke="#334155" stroke-opacity="0.55" stroke-width="1.2" />
+    <rect x="-111" y="-69" width="222" height="138" rx="19" fill="url(#cardSheen)" />
 
-    <!-- Sky-blue geometric dual-square emblem (top right) -->
-    <rect x="64" y="-44" width="20" height="20" rx="5" fill="#2563EB" opacity="0.9" />
-    <rect x="74" y="-50" width="20" height="20" rx="5" fill="#60A5FA" stroke="#93C5FD" stroke-opacity="0.5" stroke-width="1" />
+    <!-- Sky-blue dual rounded-square logo top-right -->
+    <rect x="64" y="-48" width="22" height="22" rx="6" fill="#2563EB" />
+    <rect x="76" y="-55" width="22" height="22" rx="6" fill="#60A5FA" stroke="#BFDBFE" stroke-opacity="0.45" stroke-width="1" />
 
-    <!-- Subtle card number & detail bars -->
-    <rect x="-78" y="20" width="32" height="8" rx="3" fill="#334155" />
-    <rect x="-38" y="20" width="28" height="8" rx="3" fill="#334155" />
-    <rect x="-2" y="20" width="28" height="8" rx="3" fill="#334155" />
-    <rect x="34" y="20" width="28" height="8" rx="3" fill="#334155" />
+    <!-- Card detail bars -->
+    <rect x="-82" y="18" width="38" height="9" rx="4.5" fill="#272C38" />
+    <rect x="-36" y="18" width="32" height="9" rx="4.5" fill="#272C38" />
+    <rect x="4" y="18" width="32" height="9" rx="4.5" fill="#272C38" />
+    <rect x="44" y="18" width="32" height="9" rx="4.5" fill="#272C38" />
 
-    <rect x="-78" y="38" width="54" height="6" rx="3" fill="#1E293B" />
-    <rect x="52" y="38" width="30" height="6" rx="3" fill="#1E293B" />
+    <rect x="-82" y="38" width="56" height="6" rx="3" fill="#1C2029" />
+    <rect x="52" y="38" width="28" height="6" rx="3" fill="#1C2029" />
   </g>
 
-  <!-- Left arm & hand gripping the card -->
+  <!-- Left arm & hand holding left edge of card -->
   <path
-    d="M118 156 C96 176, 86 204, 102 224 C109 233, 120 228, 124 220 C118 214, 114 202, 124 188"
-    fill="#F8FAFC"
-    stroke="#0B1120"
-    stroke-width="2.5"
-    stroke-linecap="round"
-    stroke-linejoin="round"
+    d="M116 144 C92 168, 82 198, 98 220 C105 230, 118 225, 122 216 C114 208, 110 194, 122 178"
+    fill="#FFFFFF"
   />
-  <!-- Left fingers on card edge -->
-  <rect x="98" y="210" width="18" height="10" rx="5" transform="rotate(-13 107 215)" fill="#F8FAFC" stroke="#0B1120" stroke-width="2.2" />
+  <rect x="94" y="206" width="22" height="12" rx="6" transform="rotate(-13 105 212)" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" />
 
-  <!-- Right arm & hand gripping bottom-right of the card -->
+  <!-- Right arm & hand holding bottom-right of card -->
   <path
-    d="M236 164 C248 188, 240 220, 214 240 C206 246, 198 242, 198 234"
-    fill="#F8FAFC"
-    stroke="#0B1120"
-    stroke-width="2.5"
-    stroke-linecap="round"
+    d="M240 156 C252 184, 242 218, 214 240 C205 247, 195 242, 197 232"
+    fill="#FFFFFF"
   />
-  <rect x="192" y="230" width="22" height="11" rx="5.5" transform="rotate(-13 203 235)" fill="#F8FAFC" stroke="#0B1120" stroke-width="2.2" />
+  <rect x="190" y="228" width="24" height="12" rx="6" transform="rotate(-13 202 234)" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" />
 
-  <!-- Subtle bottom fade lines -->
-  <line x1="138" y1="274" x2="138" y2="294" stroke="#60A5FA" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 5" />
-  <line x1="222" y1="274" x2="222" y2="294" stroke="#60A5FA" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 5" />
+  <!-- Subtle vertical dashed fade lines at waist -->
+  <line x1="136" y1="278" x2="136" y2="306" stroke="#93C5FD" stroke-opacity="0.35" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="4 5" />
+  <line x1="180" y1="278" x2="180" y2="306" stroke="#93C5FD" stroke-opacity="0.25" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="4 5" />
+  <line x1="224" y1="278" x2="224" y2="306" stroke="#93C5FD" stroke-opacity="0.35" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="4 5" />
 </svg>

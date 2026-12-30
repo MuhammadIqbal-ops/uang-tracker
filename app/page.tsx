@@ -905,7 +905,9 @@ export default function Home() {
       <header className="flex flex-wrap items-center justify-between gap-3">
         <button
           onClick={() => setProfileOpen(true)}
-          className="group flex min-w-0 max-w-full items-center gap-3 rounded-full pr-2 text-left transition hover:bg-black/[0.04] active:scale-[0.98] sm:max-w-xs"
+          className={`group min-w-0 max-w-full items-center gap-3 rounded-full pr-2 text-left transition hover:bg-black/[0.04] active:scale-[0.98] sm:max-w-xs ${
+            tab === "home" ? "hidden md:flex" : "flex"
+          }`}
         >
           <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#062870] text-sm font-semibold text-white shadow-sm shadow-[#062870]/25">
             {profileAvatar ? (
