@@ -10,7 +10,7 @@ import { BankLogo } from "@/components/bank-logo";
 
 type Mode = "login" | "register";
 
-/** Halaman Login & Daftar Full-Screen Split bergaya Apple UI (clean, lega, & modern). */
+/** Halaman Login & Daftar Full-Screen bertema Royal Blue Fintech. */
 export function AuthForm({ mode }: { mode: Mode }) {
   const router = useRouter();
   const [name, setName] = useState("");
@@ -51,13 +51,12 @@ export function AuthForm({ mode }: { mode: Mode }) {
   }
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-white">
-      <div className="grid min-h-dvh grid-cols-1 lg:grid-cols-2">
-        {/* Kiri: Showcase Ilustrasi Penuh Layar ala Modern Fintech */}
+    <div className="fintech-hero fixed inset-0 z-50 overflow-y-auto lg:bg-white lg:bg-none">
+      <div className="flex min-h-dvh flex-col lg:grid lg:grid-cols-2">
+        {/* Desktop Left: Clean Full-Height Royal Blue Showcase */}
         <div className="animate-slide-left fintech-hero relative hidden flex-col justify-between overflow-hidden p-12 text-white xl:p-16 lg:flex">
-          {/* Ambient soft light */}
-          <div className="pointer-events-none absolute -left-24 -top-24 h-96 w-96 rounded-full bg-blue-400/15 blur-[100px]" />
-          <div className="pointer-events-none absolute -bottom-24 -right-24 h-96 w-96 rounded-full bg-sky-400/20 blur-[100px]" />
+          <div className="pointer-events-none absolute -left-24 -top-24 h-96 w-96 rounded-full bg-sky-400/15 blur-[100px]" />
+          <div className="pointer-events-none absolute -bottom-24 -right-24 h-96 w-96 rounded-full bg-blue-400/20 blur-[100px]" />
 
           {/* Top Brand */}
           <div className="relative flex items-center gap-3">
@@ -67,35 +66,20 @@ export function AuthForm({ mode }: { mode: Mode }) {
             <span className="text-[17px] font-semibold tracking-tight">Uang Tracker</span>
           </div>
 
-          {/* Center: Modern Tools for Modern Finance + Sleek Dark Card */}
+          {/* Center: Clean 3-line Headline + Illustration */}
           <div className="relative my-auto flex flex-col items-center text-center">
-            <h2 className="max-w-md text-4xl font-bold leading-[1.1] tracking-tight xl:text-5xl">
-              Modern Tools for Modern Finance
+            <h2 className="max-w-sm text-4xl font-bold leading-[1.12] tracking-tight xl:text-[2.75rem]">
+              Modern Tools
+              <br />
+              for Modern
+              <br />
+              Finance
             </h2>
-            <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-blue-100/80">
-              Pantau seluruh rekening bank, e-wallet, dan target menabungmu dengan desain yang bersih.
-            </p>
-
             <img
               src="/login-illustration.svg"
               alt="Modern Tools for Modern Finance"
-              className="animate-float mt-6 w-full max-w-[21rem]"
+              className="animate-float mt-6 w-full max-w-[19rem]"
             />
-
-            {/* Pagination dots + Learn More pill & circular arrow */}
-            <div className="mt-4 flex items-center gap-1.5">
-              <span className="h-1.5 w-4 rounded-full bg-white" />
-              <span className="h-1.5 w-1.5 rounded-full bg-white/35" />
-              <span className="h-1.5 w-1.5 rounded-full bg-white/35" />
-            </div>
-            <div className="mt-5 flex items-center gap-2.5">
-              <span className="rounded-full bg-white px-7 py-2.5 text-xs font-semibold text-[#062870] shadow-lg">
-                Learn More
-              </span>
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#062870] shadow-lg">
-                <ArrowRight className="h-4 w-4" />
-              </span>
-            </div>
           </div>
 
           {/* Bottom Bank Strip */}
@@ -106,64 +90,65 @@ export function AuthForm({ mode }: { mode: Mode }) {
                 <BankLogo
                   key={p}
                   provider={p}
-                  className="h-6 w-6 rounded-full ring-2 ring-[#004BB8] transition hover:-translate-y-0.5 hover:scale-110"
+                  className="h-6 w-6 rounded-full ring-2 ring-[#071A47] transition hover:-translate-y-0.5 hover:scale-110"
                 />
               ))}
             </div>
           </div>
         </div>
 
-        {/* Kanan: Pure Apple Sign-In Panel */}
-        <div className="animate-slide-right flex flex-col justify-center bg-white px-6 py-10 sm:px-12 lg:px-16 xl:px-24">
-          <div className="mx-auto w-full max-w-[22.5rem]">
-            {/* Mobile Hero Illustration */}
-            <div className="fintech-hero mb-7 overflow-hidden rounded-[26px] p-5 text-white lg:hidden">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-white/15 ring-1 ring-white/25">
-                    <Image src="/logo.svg" alt="Uang Tracker" width={18} height={18} unoptimized className="h-4 w-4" />
-                  </div>
-                  <span className="text-sm font-semibold tracking-tight">Uang Tracker</span>
-                </div>
-                <span className="glass-pill-badge rounded-full px-2.5 py-0.5 text-[10px] font-semibold">
-                  Personal Finance
-                </span>
+        {/* Mobile Top Royal Blue Hero */}
+        <div className="relative flex flex-col items-center px-6 pb-6 pt-6 text-center text-white lg:hidden">
+          <div className="flex w-full items-center justify-between">
+            <div className="flex items-center gap-2">
+              <div className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-white/15 ring-1 ring-white/25">
+                <Image src="/logo.svg" alt="Uang Tracker" width={18} height={18} unoptimized className="h-4 w-4" />
               </div>
-              <h2 className="mt-4 text-center text-xl font-bold leading-snug tracking-tight">
-                Modern Tools for Modern Finance
-              </h2>
-              <img
-                src="/login-illustration.svg"
-                alt="Modern Tools for Modern Finance"
-                className="animate-float mx-auto mt-2 h-36 w-auto object-contain"
-              />
+              <span className="text-sm font-semibold tracking-tight">Uang Tracker</span>
             </div>
+            <span className="glass-pill-badge rounded-full px-2.5 py-1 text-[10px] font-semibold">
+              Personal Finance
+            </span>
+          </div>
 
-            {/* Desktop App Icon + Heading */}
-            <div className="mb-7 text-center lg:text-left">
-              <div className="mx-auto mb-4 hidden h-12 w-12 items-center justify-center rounded-[14px] bg-[#062870] shadow-lg shadow-[#062870]/25 lg:mx-0 lg:flex">
+          <h2 className="mt-5 text-2xl font-bold leading-tight tracking-tight">
+            Modern Tools for Modern Finance
+          </h2>
+          <img
+            src="/login-illustration.svg"
+            alt="Modern Tools for Modern Finance"
+            className="animate-float mt-2 h-36 w-auto object-contain"
+          />
+        </div>
+
+        {/* Form Panel: White Rounded-Top Sheet on Mobile, Clean Right Panel on Desktop */}
+        <div className="animate-slide-right flex flex-1 flex-col justify-center rounded-t-[32px] bg-white px-6 pb-10 pt-8 shadow-[0_-16px_40px_rgba(7,26,71,0.3)] sm:px-12 lg:rounded-none lg:px-16 lg:py-10 lg:shadow-none xl:px-24">
+          <div className="mx-auto w-full max-w-[22.5rem]">
+            {/* Heading */}
+            <div className="mb-6 text-center lg:text-left">
+              <div className="mx-auto mb-4 hidden h-12 w-12 items-center justify-center rounded-[14px] bg-gradient-to-br from-[#071A47] to-[#1D4ED8] shadow-lg shadow-[#1D4ED8]/25 lg:mx-0 lg:flex">
                 <Image src="/logo.svg" alt="Uang Tracker" width={26} height={26} unoptimized className="h-6 w-6" />
               </div>
-              <h1 className="text-2xl font-bold tracking-tight text-[#1c1c1e] sm:text-[1.75rem]">
+              <h1 className="text-2xl font-bold tracking-tight text-[#111318] sm:text-[1.75rem]">
                 {isRegister ? "Buat Akun" : "Masuk"}
               </h1>
-              <p className="mt-1.5 text-sm text-[#8e8e93]">
+              <p className="mt-1 text-sm text-[#8e8e93]">
                 {isRegister
                   ? "Daftar untuk mulai mencatat keuangan dan tabungan."
                   : "Masuk ke akun Uang Tracker Anda."}
               </p>
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-3.5">
-              {/* iOS Grouped Inputs */}
-              <div className="overflow-hidden rounded-[16px] border border-black/[0.1] bg-[#f2f2f7]/60 divide-y divide-black/[0.08] focus-within:border-[#007AFF] focus-within:ring-4 focus-within:ring-[#007AFF]/12">
+            <form onSubmit={handleSubmit} className="space-y-4">
+              {/* Grouped Inputs */}
+              <div className="divide-y divide-black/[0.07] overflow-hidden rounded-[20px] border border-black/[0.08] bg-[#f4f6fa] focus-within:border-[#1D4ED8] focus-within:ring-4 focus-within:ring-[#1D4ED8]/10">
                 {isRegister && (
                   <input
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     required
                     maxLength={100}
-                    className="w-full bg-transparent px-4 py-3.5 text-[15px] text-[#1c1c1e] placeholder:text-[#8e8e93] outline-none focus:bg-white"
+                    className="w-full bg-transparent px-4 py-3.5 text-[15px] text-[#111318] outline-none placeholder:text-[#8e8e93] focus:bg-white"
                     placeholder="Nama Lengkap"
                   />
                 )}
@@ -172,7 +157,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
-                  className="w-full bg-transparent px-4 py-3.5 text-[15px] text-[#1c1c1e] placeholder:text-[#8e8e93] outline-none focus:bg-white"
+                  className="w-full bg-transparent px-4 py-3.5 text-[15px] text-[#111318] outline-none placeholder:text-[#8e8e93] focus:bg-white"
                   placeholder="Email"
                   autoComplete="email"
                 />
@@ -183,7 +168,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
                     onChange={(e) => setPassword(e.target.value)}
                     required
                     minLength={isRegister ? 8 : undefined}
-                    className="w-full bg-transparent px-4 py-3.5 pr-11 text-[15px] text-[#1c1c1e] placeholder:text-[#8e8e93] outline-none focus:bg-white"
+                    className="w-full bg-transparent px-4 py-3.5 pr-11 text-[15px] text-[#111318] outline-none placeholder:text-[#8e8e93] focus:bg-white"
                     placeholder={isRegister ? "Password (min. 8 karakter)" : "Password"}
                     autoComplete={isRegister ? "new-password" : "current-password"}
                   />
@@ -191,7 +176,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
                     type="button"
                     onClick={() => setShowPassword((v) => !v)}
                     aria-label={showPassword ? "Sembunyikan password" : "Lihat password"}
-                    className="absolute right-3 rounded-full p-1 text-[#8e8e93] transition hover:text-[#1c1c1e]"
+                    className="absolute right-3 rounded-full p-1 text-[#8e8e93] transition hover:text-[#111318]"
                   >
                     {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
@@ -199,7 +184,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
               </div>
 
               {error && (
-                <p className="rounded-[14px] border border-[#FF3B30]/20 bg-[#FF3B30]/10 px-3.5 py-2.5 text-xs font-semibold text-[#FF3B30]">
+                <p className="rounded-[16px] border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-semibold text-rose-600">
                   {error}
                 </p>
               )}
@@ -207,7 +192,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
               <button
                 type="submit"
                 disabled={busy}
-                className="flex w-full items-center justify-center gap-2 rounded-[14px] bg-[#007AFF] py-3.5 text-[15px] font-semibold text-white shadow-lg shadow-[#007AFF]/25 transition hover:brightness-110 active:scale-[0.98] disabled:opacity-60"
+                className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#071A47] to-[#1D4ED8] py-3.5 text-[15px] font-semibold text-white shadow-lg shadow-[#1D4ED8]/25 transition hover:brightness-110 active:scale-[0.98] disabled:opacity-60"
               >
                 {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <ArrowRight className="h-4 w-4" />}
                 <span>{busy ? (isRegister ? "Mendaftarkan..." : "Memproses...") : isRegister ? "Buat Akun" : "Masuk"}</span>
@@ -216,13 +201,13 @@ export function AuthForm({ mode }: { mode: Mode }) {
 
             <p className="mt-6 text-center text-sm text-[#8e8e93]">
               {isRegister ? "Sudah punya akun?" : "Belum punya akun?"}{" "}
-              <Link href={isRegister ? "/login" : "/register"} className="font-semibold text-[#007AFF] hover:underline">
+              <Link href={isRegister ? "/login" : "/register"} className="font-semibold text-[#1D4ED8] hover:underline">
                 {isRegister ? "Masuk" : "Daftar sekarang"}
               </Link>
             </p>
 
-            <div className="mt-8 flex items-center justify-center gap-1.5 text-[11px] text-[#8e8e93]">
-              <Lock className="h-3 w-3 text-[#34C759]" />
+            <div className="mt-7 flex items-center justify-center gap-1.5 text-[11px] text-[#8e8e93]">
+              <Lock className="h-3 w-3 text-emerald-500" />
               <span>Terenkripsi &amp; tersinkronisasi aman</span>
             </div>
           </div>
