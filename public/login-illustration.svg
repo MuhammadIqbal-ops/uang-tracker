@@ -1,75 +1,109 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" fill="none" aria-label="Ilustrasi Fintech Uang Tracker">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 320" fill="none">
   <defs>
-    <linearGradient id="cardBlue" x1="40" y1="50" x2="310" y2="220" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#38BDF8"/>
-      <stop offset="45%" stop-color="#007AFF"/>
-      <stop offset="100%" stop-color="#0039A6"/>
+    <radialGradient id="bgGlow" cx="50%" cy="52%" r="48%">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#071A47" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="blackCard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#222733" />
+      <stop offset="55%" stop-color="#11141B" />
+      <stop offset="100%" stop-color="#07090D" />
     </linearGradient>
-    <linearGradient id="cardGlass" x1="170" y1="120" x2="430" y2="290" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+    <linearGradient id="cardGloss" x1="0%" y1="0%" x2="100%" y2="60%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
     </linearGradient>
-    <linearGradient id="chartFill" x1="0" y1="160" x2="0" y2="255" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#34C759" stop-opacity="0.45"/>
-      <stop offset="100%" stop-color="#34C759" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="chipGold" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FDE68A"/>
-      <stop offset="100%" stop-color="#D97706"/>
-    </linearGradient>
-    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="16" result="blur"/>
-      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    <filter id="cardShadow" x="-15%" y="-15%" width="135%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="14" flood-color="#020817" flood-opacity="0.6" />
     </filter>
   </defs>
 
-  <!-- Ambient glow circles -->
-  <circle cx="130" cy="110" r="85" fill="#007AFF" fill-opacity="0.22"/>
-  <circle cx="340" cy="215" r="90" fill="#34C759" fill-opacity="0.16"/>
+  <!-- Ambient glow -->
+  <circle cx="180" cy="170" r="145" fill="url(#bgGlow)" />
 
-  <!-- Back Debit Card -->
-  <g transform="rotate(-7 175 135)">
-    <rect x="44" y="48" width="260" height="162" rx="22" fill="url(#cardBlue)" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="1.5"/>
-    <circle cx="264" cy="86" r="42" fill="#FFFFFF" fill-opacity="0.1"/>
-    <!-- EMV Chip -->
-    <rect x="70" y="96" width="36" height="26" rx="6" fill="url(#chipGold)"/>
-    <line x1="70" y1="109" x2="106" y2="109" stroke="#78350F" stroke-opacity="0.35" stroke-width="1.2"/>
-    <line x1="82" y1="96" x2="82" y2="122" stroke="#78350F" stroke-opacity="0.35" stroke-width="1.2"/>
-    <line x1="94" y1="96" x2="94" y2="122" stroke="#78350F" stroke-opacity="0.35" stroke-width="1.2"/>
-    <!-- Contactless -->
-    <path d="M262 76 C268 82 268 90 262 96" stroke="#FFFFFF" stroke-opacity="0.75" stroke-width="2" stroke-linecap="round"/>
-    <path d="M270 72 C278 80 278 92 270 100" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
-    <!-- Card Lines -->
-    <rect x="70" y="152" width="120" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.85"/>
-    <rect x="70" y="172" width="76" height="7" rx="3.5" fill="#FFFFFF" fill-opacity="0.45"/>
-    <!-- Mastercard-style circles -->
-    <circle cx="256" cy="172" r="11" fill="#EF4444" fill-opacity="0.9"/>
-    <circle cx="270" cy="172" r="11" fill="#F59E0B" fill-opacity="0.9"/>
+  <!-- Subtle geometric rounded squares in background -->
+  <rect x="64" y="96" width="84" height="84" rx="20" stroke="#60A5FA" stroke-opacity="0.24" stroke-width="1.4" />
+  <rect x="218" y="88" width="90" height="90" rx="22" stroke="#60A5FA" stroke-opacity="0.2" stroke-width="1.4" />
+  <rect x="136" y="42" width="64" height="64" rx="16" stroke="#93C5FD" stroke-opacity="0.14" stroke-width="1.2" />
+
+  <!-- Person silhouette (upper body) -->
+  <!-- Torso / T-shirt -->
+  <path
+    d="M124 146 C124 126, 146 116, 180 116 C214 116, 236 126, 236 146 L246 284 L114 284 Z"
+    fill="#F8FAFC"
+    stroke="#0B1120"
+    stroke-width="2.5"
+    stroke-linejoin="round"
+  />
+  <!-- Subtle sleeve creases -->
+  <path d="M142 152 L140 176" stroke="#0B1120" stroke-width="2" stroke-linecap="round" />
+  <path d="M218 152 L220 174" stroke="#0B1120" stroke-width="2" stroke-linecap="round" />
+
+  <!-- Neck -->
+  <path
+    d="M168 100 L168 122 C168 128, 192 128, 192 122 L192 100 Z"
+    fill="#F8FAFC"
+    stroke="#0B1120"
+    stroke-width="2.5"
+  />
+
+  <!-- Head & Hair -->
+  <path
+    d="M162 72 C162 56, 198 56, 198 76 C198 94, 191 106, 179 106 C168 106, 162 94, 162 72 Z"
+    fill="#F8FAFC"
+    stroke="#0B1120"
+    stroke-width="2.5"
+  />
+  <!-- Styled dark hair -->
+  <path
+    d="M160 76 C158 58, 170 46, 186 48 C198 49, 206 58, 203 72 C201 66, 194 64, 184 65 C174 66, 168 72, 166 80 C163 80, 161 78, 160 76 Z"
+    fill="#0B1120"
+  />
+  <!-- Ear -->
+  <circle cx="163" cy="82" r="4" fill="#F8FAFC" stroke="#0B1120" stroke-width="2" />
+
+  <!-- Large tilted matte black card -->
+  <g transform="translate(180 198) rotate(-13)" filter="url(#cardShadow)">
+    <rect x="-106" y="-66" width="212" height="132" rx="18" fill="url(#blackCard)" stroke="#334155" stroke-opacity="0.7" stroke-width="1.5" />
+    <rect x="-105" y="-65" width="210" height="72" rx="17" fill="url(#cardGloss)" />
+
+    <!-- Sky-blue geometric dual-square emblem (top right) -->
+    <rect x="64" y="-44" width="20" height="20" rx="5" fill="#2563EB" opacity="0.9" />
+    <rect x="74" y="-50" width="20" height="20" rx="5" fill="#60A5FA" stroke="#93C5FD" stroke-opacity="0.5" stroke-width="1" />
+
+    <!-- Subtle card number & detail bars -->
+    <rect x="-78" y="20" width="32" height="8" rx="3" fill="#334155" />
+    <rect x="-38" y="20" width="28" height="8" rx="3" fill="#334155" />
+    <rect x="-2" y="20" width="28" height="8" rx="3" fill="#334155" />
+    <rect x="34" y="20" width="28" height="8" rx="3" fill="#334155" />
+
+    <rect x="-78" y="38" width="54" height="6" rx="3" fill="#1E293B" />
+    <rect x="52" y="38" width="30" height="6" rx="3" fill="#1E293B" />
   </g>
 
-  <!-- Front Glass Analytics Card -->
-  <g>
-    <rect x="172" y="124" width="266" height="172" rx="24" fill="#0B1B3B" fill-opacity="0.86" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.5"/>
-    <rect x="172" y="124" width="266" height="172" rx="24" fill="url(#cardGlass)"/>
-    <!-- Top metric bar -->
-    <rect x="196" y="148" width="84" height="8" rx="4" fill="#94A3B8" fill-opacity="0.55"/>
-    <rect x="196" y="166" width="132" height="16" rx="6" fill="#FFFFFF" fill-opacity="0.95"/>
-    <!-- Green badge -->
-    <rect x="356" y="148" width="58" height="22" rx="11" fill="#34C759" fill-opacity="0.22" stroke="#34C759" stroke-opacity="0.5"/>
-    <path d="M369 162 L375 156 L380 160 L388 153" stroke="#4ADE80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    <rect x="392" y="156" width="12" height="5" rx="2.5" fill="#4ADE80"/>
-    <!-- Area Growth Chart -->
-    <path d="M196 254 C230 250, 248 224, 282 228 C316 232, 336 196, 372 200 C392 202, 404 186, 414 182 L414 264 L196 264 Z" fill="url(#chartFill)"/>
-    <path d="M196 254 C230 250, 248 224, 282 228 C316 232, 336 196, 372 200 C392 202, 404 186, 414 182" stroke="#4ADE80" stroke-width="3" stroke-linecap="round"/>
-    <circle cx="414" cy="182" r="5.5" fill="#4ADE80" stroke="#FFFFFF" stroke-width="2"/>
-  </g>
+  <!-- Left arm & hand gripping the card -->
+  <path
+    d="M118 156 C96 176, 86 204, 102 224 C109 233, 120 228, 124 220 C118 214, 114 202, 124 188"
+    fill="#F8FAFC"
+    stroke="#0B1120"
+    stroke-width="2.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- Left fingers on card edge -->
+  <rect x="98" y="210" width="18" height="10" rx="5" transform="rotate(-13 107 215)" fill="#F8FAFC" stroke="#0B1120" stroke-width="2.2" />
 
-  <!-- Floating Shield / Security Pill -->
-  <g>
-    <rect x="328" y="42" width="108" height="44" rx="16" fill="#0F2552" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.5"/>
-    <circle cx="352" cy="64" r="11" fill="#38BDF8" fill-opacity="0.2"/>
-    <path d="M352 58 L357 60 V64 C357 67.5 354.8 70 352 71 C349.2 70 347 67.5 347 64 V60 L352 58 Z" fill="#38BDF8"/>
-    <rect x="370" y="57" width="48" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
-    <rect x="370" y="67" width="32" height="5" rx="2.5" fill="#94A3B8" fill-opacity="0.7"/>
-  </g>
+  <!-- Right arm & hand gripping bottom-right of the card -->
+  <path
+    d="M236 164 C248 188, 240 220, 214 240 C206 246, 198 242, 198 234"
+    fill="#F8FAFC"
+    stroke="#0B1120"
+    stroke-width="2.5"
+    stroke-linecap="round"
+  />
+  <rect x="192" y="230" width="22" height="11" rx="5.5" transform="rotate(-13 203 235)" fill="#F8FAFC" stroke="#0B1120" stroke-width="2.2" />
+
+  <!-- Subtle bottom fade lines -->
+  <line x1="138" y1="274" x2="138" y2="294" stroke="#60A5FA" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 5" />
+  <line x1="222" y1="274" x2="222" y2="294" stroke="#60A5FA" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 5" />
 </svg>

@@ -76,24 +76,14 @@ export function AuthForm({ mode }: { mode: Mode }) {
               Pantau seluruh rekening bank, e-wallet, dan target menabungmu dengan desain yang bersih.
             </p>
 
-            {/* Sleek Black Metallic Card Visual */}
-            <div className="animate-float relative mt-10 w-full max-w-[20rem] overflow-hidden rounded-[22px] border border-white/15 bg-gradient-to-br from-[#1f2229] via-[#111318] to-[#08090c] p-6 text-left shadow-[0_28px_60px_-14px_rgba(0,0,0,0.65)]">
-              <div className="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full bg-white/10 blur-2xl" />
-              <div className="flex items-center justify-between">
-                <div className="h-7 w-10 rounded-md border border-white/20 bg-gradient-to-br from-slate-200 via-slate-400 to-slate-500 shadow-inner" />
-                <span className="text-xs font-bold tracking-widest text-white/60">UANG TRACKER</span>
-              </div>
-              <div className="mt-10 flex items-end justify-between">
-                <div>
-                  <p className="text-[10px] uppercase tracking-widest text-white/45">Smart Wallet</p>
-                  <p className="mt-1 font-mono text-sm tracking-widest text-white/85">•••• 8824</p>
-                </div>
-                <span className="text-sm font-black italic tracking-tighter text-white/80">VISA</span>
-              </div>
-            </div>
+            <img
+              src="/login-illustration.svg"
+              alt="Modern Tools for Modern Finance"
+              className="animate-float mt-6 w-full max-w-[21rem]"
+            />
 
             {/* Pagination dots + Learn More pill & circular arrow */}
-            <div className="mt-8 flex items-center gap-1.5">
+            <div className="mt-4 flex items-center gap-1.5">
               <span className="h-1.5 w-4 rounded-full bg-white" />
               <span className="h-1.5 w-1.5 rounded-full bg-white/35" />
               <span className="h-1.5 w-1.5 rounded-full bg-white/35" />
@@ -139,12 +129,14 @@ export function AuthForm({ mode }: { mode: Mode }) {
                   Personal Finance
                 </span>
               </div>
-              <h2 className="mt-4 text-xl font-bold leading-snug tracking-tight">
+              <h2 className="mt-4 text-center text-xl font-bold leading-snug tracking-tight">
                 Modern Tools for Modern Finance
               </h2>
-              <p className="mt-1 text-xs text-blue-100/80">
-                Pantau rekening, pengeluaran, dan target tabungan dalam satu tempat.
-              </p>
+              <img
+                src="/login-illustration.svg"
+                alt="Modern Tools for Modern Finance"
+                className="animate-float mx-auto mt-2 h-36 w-auto object-contain"
+              />
             </div>
 
             {/* Desktop App Icon + Heading */}
