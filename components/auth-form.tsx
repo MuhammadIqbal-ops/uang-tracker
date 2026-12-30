@@ -19,6 +19,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
   const [showPassword, setShowPassword] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [showMobileForm, setShowMobileForm] = useState(mode === "register");
 
   const isRegister = mode === "register";
 
@@ -97,32 +98,79 @@ export function AuthForm({ mode }: { mode: Mode }) {
           </div>
         </div>
 
-        {/* Mobile Top Royal Blue Hero */}
-        <div className="relative flex flex-col items-center px-6 pb-6 pt-6 text-center text-white lg:hidden">
-          <div className="flex w-full items-center justify-between">
-            <div className="flex items-center gap-2">
-              <div className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-white/15 ring-1 ring-white/25">
-                <Image src="/logo.svg" alt="Uang Tracker" width={18} height={18} unoptimized className="h-4 w-4" />
-              </div>
-              <span className="text-sm font-semibold tracking-tight">Uang Tracker</span>
-            </div>
-            <span className="glass-pill-badge rounded-full px-2.5 py-1 text-[10px] font-semibold">
-              Personal Finance
-            </span>
-          </div>
+        {/* Mobile Full-Screen Onboarding (Screen 2 exact layout) */}
+        {!showMobileForm && (
+          <div className="flex min-h-dvh flex-col items-center justify-between px-6 pb-10 pt-14 text-center text-white lg:hidden">
+            <h2 className="text-[2rem] font-bold leading-[1.12] tracking-tight">
+              Modern Tools
+              <br />
+              for Modern
+              <br />
+              Finance
+            </h2>
 
-          <h2 className="mt-5 text-2xl font-bold leading-tight tracking-tight">
-            Modern Tools for Modern Finance
-          </h2>
-          <img
-            src="/login-illustration.svg"
-            alt="Modern Tools for Modern Finance"
-            className="animate-float mt-2 h-36 w-auto object-contain"
-          />
-        </div>
+            <img
+              src="/login-illustration.svg"
+              alt="Modern Tools for Modern Finance"
+              className="animate-float my-auto w-full max-w-[19.5rem]"
+            />
+
+            <div className="flex w-full max-w-[20rem] flex-col items-center gap-5">
+              <div className="flex items-center gap-1.5">
+                <span className="h-1.5 w-4 rounded-full bg-white" />
+                <span className="h-1.5 w-1.5 rounded-full bg-white/35" />
+                <span className="h-1.5 w-1.5 rounded-full bg-white/35" />
+              </div>
+
+              <div className="flex w-full items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => setShowMobileForm(true)}
+                  className="flex-1 rounded-full bg-white py-4 text-sm font-semibold text-[#071A47] shadow-xl transition hover:bg-blue-50 active:scale-[0.98]"
+                >
+                  Masuk Sekarang
+                </button>
+                <button
+                  type="button"
+                  aria-label="Lanjut ke halaman masuk"
+                  onClick={() => setShowMobileForm(true)}
+                  className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full bg-white text-[#071A47] shadow-xl transition hover:bg-blue-50 active:scale-95"
+                >
+                  <ArrowRight className="h-5 w-5" />
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Mobile Top Royal Blue Hero (when form is open) */}
+        {showMobileForm && (
+          <div className="relative flex flex-col items-center px-6 pb-6 pt-6 text-center text-white lg:hidden">
+            <div className="flex w-full items-center justify-between">
+              <button
+                type="button"
+                onClick={() => setShowMobileForm(false)}
+                className="glass-pill-badge rounded-full px-3 py-1 text-[11px] font-semibold"
+              >
+                ← Kembali
+              </button>
+              <span className="glass-pill-badge rounded-full px-2.5 py-1 text-[10px] font-semibold">
+                Uang Tracker
+              </span>
+            </div>
+
+            <h2 className="mt-5 text-2xl font-bold leading-tight tracking-tight">
+              Modern Tools for Modern Finance
+            </h2>
+          </div>
+        )}
 
         {/* Form Panel: White Rounded-Top Sheet on Mobile, Clean Right Panel on Desktop */}
-        <div className="animate-slide-right flex flex-1 flex-col justify-center rounded-t-[32px] bg-white px-6 pb-10 pt-8 shadow-[0_-16px_40px_rgba(7,26,71,0.3)] sm:px-12 lg:rounded-none lg:px-16 lg:py-10 lg:shadow-none xl:px-24">
+        <div
+          className={`animate-slide-right flex-1 flex-col justify-center rounded-t-[32px] bg-white px-6 pb-10 pt-8 shadow-[0_-16px_40px_rgba(7,26,71,0.3)] sm:px-12 lg:flex lg:rounded-none lg:px-16 lg:py-10 lg:shadow-none xl:px-24 ${
+            showMobileForm ? "flex" : "hidden"
+          }`}
+        >
           <div className="mx-auto w-full max-w-[22.5rem]">
             {/* Heading */}
             <div className="mb-6 text-center lg:text-left">
