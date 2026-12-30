@@ -139,6 +139,8 @@ export function ExpenseBubbles({ items, total, month, onBack, onViewAll }: Props
 
       {/* White Rounded-Top Bottom Sheet */}
       <div className="rounded-t-[28px] bg-white p-5 text-[#1c1c1e] dark:bg-[#1c1c1e] dark:text-[#f5f5f7]">
+        <div className="mx-auto mb-3.5 h-1 w-9 rounded-full bg-slate-200 dark:bg-white/15" />
+
         <div className="flex items-center justify-between gap-2">
           <h3 className="text-base font-bold">Pengeluaran</h3>
           {onViewAll && (
@@ -159,24 +161,33 @@ export function ExpenseBubbles({ items, total, month, onBack, onViewAll }: Props
         {/* Top 2 Category Cards */}
         {topTwo.length > 0 && (
           <div className="mt-4 grid grid-cols-2 gap-2.5">
-            {topTwo.map((c) => (
-              <button
-                key={c.category}
-                type="button"
-                onClick={() => setSelected(selected === c.category ? null : c.category)}
-                className={`rounded-2xl p-3.5 text-left transition active:scale-[0.98] ${
-                  selected === c.category
-                    ? "bg-[#007AFF]/10 ring-1 ring-[#007AFF]/30"
-                    : "bg-[#f6f7f9] hover:bg-[#eef0f4] dark:bg-[#2c2c2e] dark:hover:bg-[#3a3a3c]"
-                }`}
-              >
-                <div className="flex items-center justify-between gap-1.5">
-                  <span className="truncate text-xs font-medium text-[#8e8e93]">{c.category}</span>
-                  <CategoryIcon category={c.category} className="h-3.5 w-3.5 shrink-0 text-[#8e8e93]" />
-                </div>
-                <p className="mt-2 truncate text-sm font-bold tabular-nums sm:text-base">{formatIDR(c.total)}</p>
-              </button>
-            ))}
+            {topTwo.map((c) => {
+              const pct = total ? Math.min(100, Math.round((c.total / total) * 100)) : 0;
+              return (
+                <button
+                  key={c.category}
+                  type="button"
+                  onClick={() => setSelected(selected === c.category ? null : c.category)}
+                  className={`rounded-2xl p-3.5 text-left transition active:scale-[0.98] ${
+                    selected === c.category
+                      ? "bg-[#007AFF]/10 ring-1 ring-[#007AFF]/30"
+                      : "bg-[#f6f7f9] hover:bg-[#eef0f4] dark:bg-[#2c2c2e] dark:hover:bg-[#3a3a3c]"
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-1.5">
+                    <span className="truncate text-xs font-medium text-[#8e8e93]">{c.category}</span>
+                    <CategoryIcon category={c.category} className="h-3.5 w-3.5 shrink-0 text-[#8e8e93]" />
+                  </div>
+                  <p className="mt-2 truncate text-sm font-bold tabular-nums sm:text-base">{formatIDR(c.total)}</p>
+                  <div className="mt-2.5 h-1 w-full overflow-hidden rounded-full bg-slate-200/80 dark:bg-white/10">
+                    <div
+                      style={{ width: `${Math.max(12, pct)}%` }}
+                      className="h-full rounded-full bg-[#062870] dark:bg-sky-400"
+                    />
+                  </div>
+                </button>
+              );
+            })}
           </div>
         )}
 

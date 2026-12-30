@@ -86,10 +86,25 @@ export function AuthForm({ mode }: { mode: Mode }) {
               <div className="mt-10 flex items-end justify-between">
                 <div>
                   <p className="text-[10px] uppercase tracking-widest text-white/45">Smart Wallet</p>
-                  <p className="mt-1 font-mono text-sm tracking-widest text-white/85">•••• 9286</p>
+                  <p className="mt-1 font-mono text-sm tracking-widest text-white/85">•••• 8824</p>
                 </div>
                 <span className="text-sm font-black italic tracking-tighter text-white/80">VISA</span>
               </div>
+            </div>
+
+            {/* Pagination dots + Learn More pill & circular arrow */}
+            <div className="mt-8 flex items-center gap-1.5">
+              <span className="h-1.5 w-4 rounded-full bg-white" />
+              <span className="h-1.5 w-1.5 rounded-full bg-white/35" />
+              <span className="h-1.5 w-1.5 rounded-full bg-white/35" />
+            </div>
+            <div className="mt-5 flex items-center gap-2.5">
+              <span className="rounded-full bg-white px-7 py-2.5 text-xs font-semibold text-[#062870] shadow-lg">
+                Learn More
+              </span>
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#062870] shadow-lg">
+                <ArrowRight className="h-4 w-4" />
+              </span>
             </div>
           </div>
 

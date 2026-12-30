@@ -1079,7 +1079,7 @@ export default function Home() {
                   className="surface flex flex-1 items-center justify-center gap-2 rounded-full py-3 text-xs font-semibold text-[#1c1c1e] transition hover:bg-white/90 active:scale-[0.98]"
                 >
                   <ArrowUp className="h-4 w-4 rotate-45 text-emerald-600" />
-                  <span>Masuk</span>
+                  <span>Pemasukan</span>
                 </button>
 
                 <button
@@ -1104,7 +1104,7 @@ export default function Home() {
                   className="surface flex flex-1 items-center justify-center gap-2 rounded-full py-3 text-xs font-semibold text-[#1c1c1e] transition hover:bg-white/90 active:scale-[0.98]"
                 >
                   <ArrowDown className="h-4 w-4 -rotate-45 text-rose-600" />
-                  <span>Keluar</span>
+                  <span>Pengeluaran</span>
                 </button>
               </div>
 
