@@ -907,19 +907,19 @@ export default function Home() {
           onClick={() => setProfileOpen(true)}
           className="group flex min-w-0 max-w-full items-center gap-3 rounded-full pr-2 text-left transition hover:bg-black/[0.04] active:scale-[0.98] sm:max-w-xs"
         >
-          <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#007AFF] text-sm font-semibold text-white shadow-sm shadow-[#007AFF]/25">
+          <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#062870] text-sm font-semibold text-white shadow-sm shadow-[#062870]/25">
             {profileAvatar ? (
               <img src={profileAvatar} alt={userName || "Profil"} className="h-full w-full rounded-full object-cover" />
             ) : (
               initials
             )}
-            <span className="absolute -bottom-0.5 -right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-white text-[#007AFF] shadow ring-1 ring-black/5">
+            <span className="absolute -bottom-0.5 -right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-white text-[#062870] shadow ring-1 ring-black/5">
               <Pencil className="h-2.5 w-2.5" />
             </span>
           </span>
           <div className="min-w-0">
             <p className="text-[11px] font-medium text-[#8e8e93]">Selamat datang</p>
-            <p className="truncate text-sm font-semibold text-[#1c1c1e] group-hover:text-[#007AFF]">{userName || "Uang Tracker"}</p>
+            <p className="truncate text-sm font-semibold text-[#1c1c1e] group-hover:text-[#062870]">{userName || "Uang Tracker"}</p>
           </div>
         </button>
 
@@ -937,7 +937,7 @@ export default function Home() {
               key={item.id}
               onClick={() => setTab(item.id)}
               className={`flex-1 rounded-full px-4 py-1.5 text-xs font-semibold transition lg:flex-initial ${
-                tab === item.id ? "bg-[#1c1c1e] text-white shadow-sm" : "text-[#8e8e93] hover:text-[#1c1c1e]"
+                tab === item.id ? "bg-[#111318] text-white shadow-sm" : "text-[#8e8e93] hover:text-[#1c1c1e]"
               }`}
             >
               {item.label}
@@ -968,7 +968,7 @@ export default function Home() {
 
           <button
             onClick={() => openSheet(null, "expense")}
-            className="hidden items-center gap-1.5 rounded-full bg-[#007AFF] px-4 py-2 text-xs font-semibold text-white shadow-md shadow-[#007AFF]/25 transition hover:brightness-110 active:scale-[0.98] md:inline-flex"
+            className="hidden items-center gap-1.5 rounded-full bg-[#062870] px-4 py-2 text-xs font-semibold text-white shadow-md shadow-[#062870]/25 transition hover:brightness-110 active:scale-[0.98] md:inline-flex"
           >
             <Plus className="h-4 w-4" />
             <span>Tambah</span>

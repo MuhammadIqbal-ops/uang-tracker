@@ -112,7 +112,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
         <div className="animate-slide-right flex flex-col justify-center bg-white px-6 py-10 sm:px-12 lg:px-16 xl:px-24">
           <div className="mx-auto w-full max-w-[22.5rem]">
             {/* Mobile Hero Illustration */}
-            <div className="mb-7 overflow-hidden rounded-[26px] bg-gradient-to-br from-[#0A84FF] via-[#0066EB] to-[#002D7A] p-4 text-white shadow-[0_18px_36px_-14px_rgba(0,122,255,0.45)] lg:hidden">
+            <div className="fintech-hero mb-7 overflow-hidden rounded-[26px] p-5 text-white lg:hidden">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <div className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-white/15 ring-1 ring-white/25">
@@ -120,20 +120,21 @@ export function AuthForm({ mode }: { mode: Mode }) {
                   </div>
                   <span className="text-sm font-semibold tracking-tight">Uang Tracker</span>
                 </div>
-                <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] font-semibold backdrop-blur-sm">
+                <span className="glass-pill-badge rounded-full px-2.5 py-0.5 text-[10px] font-semibold">
                   Personal Finance
                 </span>
               </div>
-              <img
-                src="/login-illustration.svg"
-                alt="Ilustrasi Uang Tracker"
-                className="animate-float mx-auto mt-2 h-32 w-auto object-contain"
-              />
+              <h2 className="mt-4 text-xl font-bold leading-snug tracking-tight">
+                Modern Tools for Modern Finance
+              </h2>
+              <p className="mt-1 text-xs text-blue-100/80">
+                Pantau rekening, pengeluaran, dan target tabungan dalam satu tempat.
+              </p>
             </div>
 
             {/* Desktop App Icon + Heading */}
             <div className="mb-7 text-center lg:text-left">
-              <div className="mx-auto mb-4 hidden h-12 w-12 items-center justify-center rounded-[14px] bg-[#007AFF] shadow-lg shadow-[#007AFF]/25 lg:mx-0 lg:flex">
+              <div className="mx-auto mb-4 hidden h-12 w-12 items-center justify-center rounded-[14px] bg-[#062870] shadow-lg shadow-[#062870]/25 lg:mx-0 lg:flex">
                 <Image src="/logo.svg" alt="Uang Tracker" width={26} height={26} unoptimized className="h-6 w-6" />
               </div>
               <h1 className="text-2xl font-bold tracking-tight text-[#1c1c1e] sm:text-[1.75rem]">

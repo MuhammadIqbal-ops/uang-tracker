@@ -70,22 +70,24 @@ export function TransactionList({ items, onSelect, onAdd, emptyText = "Belum ada
             </span>
           </div>
 
-          <ul className="space-y-2">
+          <div className="surface divide-y divide-black/[0.05] overflow-hidden rounded-[22px] dark:divide-white/[0.06]">
             {g.items.map((t) => {
               const isIncome = t.type === "income";
               const walletMeta = t.walletProvider ? getWalletProvider(t.walletProvider) : null;
               return (
-                <li key={t.id}>
+                <div key={t.id}>
                   <button
                     onClick={() => onSelect(t)}
-                    className="surface flex w-full items-center gap-3.5 rounded-[20px] p-3.5 text-left transition hover:bg-[#f9f9fb] active:scale-[0.99]"
+                    className="flex w-full items-center gap-3.5 px-4 py-3.5 text-left transition hover:bg-[#f6f7f9] active:scale-[0.99] dark:hover:bg-white/[0.04]"
                   >
                     <span
-                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl ${
-                        isIncome ? "bg-[#34C759]/12 text-[#248A3D]" : "bg-[#007AFF]/10 text-[#007AFF]"
+                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${
+                        isIncome
+                          ? "bg-emerald-500/12 text-emerald-600 dark:text-emerald-400"
+                          : "bg-[#f2f3f5] text-[#1c1c1e] dark:bg-[#2c2c2e] dark:text-white"
                       }`}
                     >
-                      <CategoryIcon category={t.category} className="h-5 w-5" />
+                      <CategoryIcon category={t.category} className="h-4.5 w-4.5" />
                     </span>
 
                     <div className="min-w-0 flex-1">
@@ -100,23 +102,27 @@ export function TransactionList({ items, onSelect, onAdd, emptyText = "Belum ada
                       </div>
                       <p className="mt-0.5 flex items-center gap-1 truncate text-xs text-[#8e8e93]">
                         {isIncome ? (
-                          <ArrowDownLeft className="h-3 w-3 shrink-0 text-[#34C759]" />
+                          <ArrowDownLeft className="h-3 w-3 shrink-0 text-emerald-500" />
                         ) : (
-                          <ArrowUpRight className="h-3 w-3 shrink-0 text-[#FF3B30]" />
+                          <ArrowUpRight className="h-3 w-3 shrink-0 text-[#8e8e93]" />
                         )}
                         <span className="truncate">{t.category}</span>
                       </p>
                     </div>
 
-                    <p className={`shrink-0 whitespace-nowrap text-sm font-semibold tabular-nums ${isIncome ? "text-emerald-600" : "text-rose-600"}`}>
+                    <p
+                      className={`shrink-0 whitespace-nowrap text-sm font-semibold tabular-nums ${
+                        isIncome ? "text-emerald-600 dark:text-emerald-400" : "text-[#1c1c1e]"
+                      }`}
+                    >
                       {isIncome ? "+" : "−"}
                       {formatIDR(t.amount)}
                     </p>
                   </button>
-                </li>
+                </div>
               );
             })}
-          </ul>
+          </div>
         </div>
       ))}
     </div>

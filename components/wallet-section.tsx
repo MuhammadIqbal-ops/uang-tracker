@@ -214,30 +214,35 @@ export function WalletsView({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h2 className="text-xl font-bold tracking-tight text-[#1c1c1e]">Kartu Rekening &amp; Dompet</h2>
-          <p className="text-xs text-[#8e8e93]">
-            {wallets.length} kartu aktif · Total {formatIDR(totalWallets)}
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          {wallets.length >= 2 && (
+      <div className="fintech-hero relative overflow-hidden rounded-[28px] p-5 text-white sm:p-6">
+        <div className="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full bg-blue-400/15 blur-2xl" />
+        <div className="relative flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p className="text-xs font-medium text-blue-100/75">
+              Kartu Rekening &amp; Dompet · {wallets.length} aktif
+            </p>
+            <p className="mt-1 text-2xl font-bold tracking-tight tabular-nums sm:text-3xl">
+              {formatIDR(totalWallets)}
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            {wallets.length >= 2 && (
+              <button
+                onClick={onTransfer}
+                className="glass-circle-btn inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition active:scale-95"
+              >
+                <ArrowRightLeft className="h-3.5 w-3.5" />
+                Transfer
+              </button>
+            )}
             <button
-              onClick={onTransfer}
-              className="surface inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold text-[#1c1c1e] transition hover:bg-[#f2f2f7]"
+              onClick={() => onAdd()}
+              className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-semibold text-[#062870] shadow-sm transition hover:bg-blue-50 active:scale-95"
             >
-              <ArrowRightLeft className="h-3.5 w-3.5 text-[#007AFF]" />
-              Transfer
+              <Plus className="h-4 w-4" />
+              Tambah Kartu
             </button>
-          )}
-          <button
-            onClick={() => onAdd()}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#007AFF] px-4 py-2 text-xs font-semibold text-white shadow-sm shadow-[#007AFF]/25 transition hover:brightness-110"
-          >
-            <Plus className="h-4 w-4" />
-            Tambah Kartu
-          </button>
+          </div>
         </div>
       </div>
 
